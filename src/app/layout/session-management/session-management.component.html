@@ -1,0 +1,158 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+    <div id="sessionPage"></div>  
+    <!-- START PAGE CONTENT WRAPPER -->
+    <div class="page-content-wrapper ">
+      <!-- START PAGE CONTENT -->
+      <div class="content">
+        <div class="container-fluid padding-25 sm-padding-10">
+          <!-- START ROW -->
+          <div class="row">
+            <div class="col-md-12 col-lg-12">
+              <div class="card-body">
+                <div class="page-title">
+                    <h4>Session Management</h4>
+                </div>
+                <div class="page-background">
+                    <div class="row">
+                        <div class="col-md-10" >
+                            <div class="search-container">
+                                <mat-form-field>
+                                <mat-label>Filter</mat-label>
+                                <input matInput (keyup)="applyFilter($event)" placeholder="search here...">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive mt-4">
+                        <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 table-striped table-bordered w-100">
+                      
+                          <!-- Position Column -->
+                          <ng-container matColumnDef="id">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header class="serial-wd"> S.No. </th>
+                            <td mat-cell *matCellDef="let element;let i = index"> {{ i+1 }} </td>
+                          </ng-container>
+          
+                          <ng-container matColumnDef="name">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Name</th>
+                            <td mat-cell *matCellDef="let element"> {{element?.name}} </td>
+                          </ng-container>
+
+                          <ng-container matColumnDef="image">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Image </th>
+                            <td mat-cell *matCellDef="let element"> <img src="{{element?.profileImage != 'N/A' ? element?.profileImage : 'assets/img/bc.jpg' }}" style="width: 30px;height:30px;"> </td>
+                          </ng-container>
+                          <ng-container matColumnDef="email">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Email </th>
+                            <td mat-cell *matCellDef="let element"> {{element?.email}} </td>
+                          </ng-container>
+                          <ng-container matColumnDef="mobile">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Mobile </th>
+                            <td mat-cell *matCellDef="let element"> {{element?.mobile_number}} </td>
+                          </ng-container>
+      
+                          <ng-container matColumnDef="action">
+                            <th mat-header-cell *matHeaderCellDef class="wpx-165" mat-sort-header> Action </th>
+                            <td mat-cell *matCellDef="let element"> 
+                              <ng-container class="d-flex">
+                                <button data-toggle="modal" data-target="#view" (click)="viewSessions(element)" class="btn btn-sm btn-primary"><i class="fa fa-eye fs-13"></i></button>
+                                <!-- <button data-toggle="modal" data-target="#delete-modal" class="btn btn-sm btn-danger"><i class="fa fa-trash fs-13"></i></button> -->
+                              </ng-container>
+                            </td>
+                          </ng-container>
+                      
+                          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                        </table>
+                        
+                          
+                        </div>
+                        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+                </div>
+              </div>   
+            </div> 
+        </div>
+        </div>
+        </div>
+      <app-footer></app-footer>
+    </div>
+  </div>
+  <!-- delete block -->
+<div id="delete-modal" class="modal fade">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+          <h6>Are you sure want to delete this user?</h6>
+          <hr>
+          <button type="button" class="btn btn-sm btn-success mr-1" (click)="deleteCourse()" >Delete</button>
+          <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>    
+    </div>
+  </div>
+  <!-- delete success block -->
+  <div id="delete-sccess-modal" class="modal fade">
+    <div class="modal-dialog modal-sm" data-dismiss="modal">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+          <h6>User "John deo" delete successfully.</h6>
+        </div>
+      </div>    
+    </div>
+  </div>                
+ 
+  <div class="modal fade" id="view">
+    <div class="modal-dialog modal-lg booking-view-modal">
+      <div class="modal-content">
+      
+        <!-- Modal Header -->
+        <div class="modal-header bg-primary">
+          <h4 class="modal-title">View Sessions</h4>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+          <div class="row gutter-xs">
+              <div class="col-sm-12 text-center">
+                  <img src="{{sessionData?.profileImage !='N/A' ? sessionData?.profileImage : 'assets/img/bc.jpg'}}" height="75" class="margin-bottom-15">
+                  <h5>{{sessionData?.name}}</h5>
+              </div>
+          </div>
+          <div class=" row gutter-xs mt-30 session-view-modal">
+              <div *ngFor="let data of sessionData" class="col-md-6 full-height mb-3" >
+               <div class="card" style="width: 14rem;">
+                <div class="card-body">
+                <h5 class="card-title">Session Details :</h5>
+                  <div class="details-box">
+                      <p class="card-text"><strong>SessionId : </strong>  {{data?.bookingId}}</p>
+                      <p class="card-text"><strong>SessionType : </strong>{{data?.courseType == 0 ? 'Question' : 'Session'}}</p>
+                      <p class="card-text" *ngIf='data?.courseType == 0'><strong>Query : </strong> {{data?.query}} </p>
+                      <p class="card-text" *ngIf='data?.courseType == 1'><strong>TimeSlot : </strong> {{data?.timeSlot}} </p>
+                      <p class="card-text" *ngIf='data?.courseType == 1'><strong>SlotDate : </strong> {{data?.slotDate | date:'dd-MM-yyyy'}} </p>
+                  </div>
+
+                <div *ngFor="let coach of data.CoachData" style="margin-top: 4px;">
+                  <h5 class="card-title">Coach Details :</h5>
+                  <div class="details-box">
+                    <p class="card-text"><strong>Name : </strong> {{coach?.name}}</p>
+                    <p class="card-text"><strong>Email : </strong>{{coach?.email}}</p>
+                    <p class="card-text"><strong>Mobile : </strong>{{coach?.mobile_number}}</p>
+                    <p class="card-text"><strong>Profile Image : </strong><img (click)='open(coach?.profileImage)' src="{{coach?.profileImage != 'N/A' ? coach?.profileImage : 'assets/img/bc.jpg' }}" style="width: 30px;height:30px;"></p>
+                  </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+             
+            </div>
+                <div class="col-md-12 text-center mt-20">
+                    <button type="button" data-dismiss="modal" class="btn btn-primary btn-sm margin-bottom-10">Exit</button>
+                </div>
+      </div>
+        
+      </div>
+    </div>
+  </div>

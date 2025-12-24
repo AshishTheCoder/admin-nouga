@@ -1,0 +1,221 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+    <div id="postPage"></div>  
+    <!-- START PAGE CONTENT WRAPPER -->
+    <div class="page-content-wrapper ">
+      <!-- START PAGE CONTENT -->
+      <div class="content">
+        <div class="container-fluid padding-25 sm-padding-10">
+          <!-- START ROW -->
+          <div class="row">
+            <div class="col-md-12 col-lg-12">
+              <div class="card-body">
+                <div class="page-title">
+                    <h4>Setting Management</h4>
+                </div>
+                <!-- <div class="page-background">
+                    <div class="row">
+                        <div class="col-md-10" >
+                            <div class="search-container">
+                                <mat-form-field>
+                                <mat-label>Filter</mat-label>
+                                <input matInput (keyup)="applyFilter($event)" placeholder="search here...">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                            <label></label>
+                            <div class="add-course text-right">
+                                <button class="btn btn-primary">Apply</button>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="setting-accordian">
+                    <mat-accordion>
+                        <mat-expansion-panel (opened)="panelOpenState = true"
+                    (closed)="panelOpenState = false">
+                            <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                Terms & Conditions
+                            </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <!-- <p>Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry 
+                                richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor 
+                                brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor,
+                                 sunt aliqua put a bird on it squid single-origin coffee nulla assumenda 
+                                 shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson 
+                                 cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. 
+                                 Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt 
+                                 you probably haven't heard of them accusamus labore sustainable VHS.</p> -->
+                                 <p id="terms"></p>
+                                 <div class="row">
+                                    <div class="col-md-12">
+                                      <div class="text-right">
+                                       <button type="submit" (click)="updateTerms(termsData?.terms,'terms')" data-toggle="modal" data-target="#edit" class="btn btn-sm btn-primary">Edit</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel (opened)="panelOpenState = true"
+                    (closed)="panelOpenState = false">
+                            <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                Privacy Policy
+                            </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <!-- <p>Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry 
+                                richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor 
+                                brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor,
+                                 sunt aliqua put a bird on it squid single-origin coffee nulla assumenda 
+                                 shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson 
+                                 cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. 
+                                 Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt 
+                                 you probably haven't heard of them accusamus labore sustainable VHS.</p> -->
+                                 <p id="privacy"></p>
+                                
+                                 <div class="row">
+                                    <div class="col-md-12">
+                                      <div class="text-right">
+                                       <button type="submit" (click)="updateTerms(termsData?.privacy,'privacy')" data-toggle="modal" data-target="#edit" class="btn btn-sm btn-primary">Edit</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel (opened)="panelOpenState = true"
+                    (closed)="panelOpenState = false">
+                            <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                About Us
+                            </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <!-- <p>Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry 
+                                richardson ad squid. 3 wolf moon officia aute, non cupidatat skateboard dolor 
+                                brunch. Food truck quinoa nesciunt laborum eiusmod. Brunch 3 wolf moon tempor,
+                                 sunt aliqua put a bird on it squid single-origin coffee nulla assumenda 
+                                 shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson 
+                                 cred nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. 
+                                 Leggings occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt 
+                                 you probably haven't heard of them accusamus labore sustainable VHS.</p> -->
+                                 <p id="aboutus"></p>
+                                
+                                 <div class="row">
+                                    <div class="col-md-12">
+                                      <div class="text-right">
+                                       <button type="submit" (click)="updateTerms(termsData?.aboutus,'aboutus')" data-toggle="modal" data-target="#edit" class="btn btn-sm btn-primary">Edit</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                        </mat-expansion-panel>
+                        <mat-expansion-panel (opened)="panelOpenState = true"
+                    (closed)="panelOpenState = false">
+                            <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                Change Password
+                            </mat-panel-title>
+                            </mat-expansion-panel-header>
+                                <form name="form" (ngSubmit)="f.form.valid && changePassword(f)" #f="ngForm" >
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div class="form-group">
+                                                <input type="password" class="form-control" placeholder="Current Password" required name="oldPassword" [(ngModel)]="model.oldPassword" #oldPassword="ngModel" [ngClass]="{ 'is-invalid': f.submitted && oldPassword.invalid }" required minlength="8" maxlength="16" />
+                                                <div *ngIf="f.submitted && oldPassword.invalid" class="invalid-feedback">
+                                                  <div *ngIf="oldPassword.errors.required">Old Password is required</div>
+                                                  <div *ngIf="oldPassword.errors.minlength">
+                                                    Password must be 8 characters long.
+                                                 </div>
+                                                 <div *ngIf="oldPassword.errors.maxlength">
+                                                  Password should not more than 16 characters.
+                                               </div>
+                                              </div>
+                                                            
+                                              </div>
+                                            <div class="form-group">
+                                                <input type="password" class="form-control" placeholder="New Password" required name="newPassword" [(ngModel)]="model.newPassword" #newPassword="ngModel" [ngClass]="{ 'is-invalid': f.submitted && newPassword.invalid }" required minlength="8" maxlength="16"/>
+                                                <div *ngIf="f.submitted && newPassword.invalid" class="invalid-feedback">
+                                                  <div *ngIf="newPassword.errors.required">New Password is required</div>
+                                                  <div *ngIf="newPassword.errors.minlength">
+                                                    Password must be 8 characters long.
+                                                 </div>
+                                                 <div *ngIf="newPassword.errors.maxlength">
+                                                  Password should not more than 16 characters.
+                                               </div>
+                                              </div>
+                                                                
+                                              </div>
+                                            <div class="form-group">
+                                                <input type="password" class="form-control" placeholder="Re-Enter Password" required name="reEnterPassword" [(ngModel)]="model.reEnterPassword" #reEnterPassword="ngModel" [ngClass]="{ 'is-invalid': f.submitted && reEnterPassword.invalid }" required minlength="8" maxlength="16"/>
+                                                <div *ngIf="f.submitted && reEnterPassword.invalid" class="invalid-feedback">
+                                                    <div *ngIf="reEnterPassword.errors.required">Re-Enter Password is required</div>
+                                                </div>                
+                                            </div>
+                                         </div>
+                                    </div>
+                                    <div class="row">
+                                      <div class="col-md-12">
+                                        <div class="text-right">
+                                          <button type="submit" class="btn btn-sm btn-primary">Change</button>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </form>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+              </div>   
+            </div> 
+        </div>
+        </div>
+        </div>
+      <app-footer></app-footer>
+    </div>
+  </div>
+  <div class="modal fade" id="edit">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+      
+        <!-- Modal Header -->
+        <div class="modal-header bg-primary">
+          <h4 class="modal-title">Edit {{(key == 'terms')?'Terms & Conditions':(key == 'privacy')?'Privacy Policy':'About Us'}}</h4>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        
+        <!-- Modal body -->
+        <div class="modal-body">
+         <div class="user-view-content">
+          <form >
+              <div class="row">
+                <div class="col-sm-12">
+                    <textarea name="editor1"  required >
+
+                    </textarea>
+                    
+                  </div>
+                <div class="col-sm-12">
+                  <div class="add-cousre-btn text-center">
+                      <button type='submit' (click)="onSubmit()" class="btn btn-primary">Save</button>
+                  </div>
+                </div>
+             </div>
+          </form>  
+           
+         </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+  <!-- delete success block -->
+  <div id="delete-sccess-modal" class="modal fade">
+    <div class="modal-dialog modal-sm" data-dismiss="modal">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+          <h6>User "John deo" delete successfully.</h6>
+        </div>
+      </div>    
+    </div>
+  </div>

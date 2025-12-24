@@ -1,0 +1,122 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+  <div id="categoryPage"></div>  
+  <!-- START PAGE CONTENT WRAPPER -->
+  <div class="page-content-wrapper ">
+    <!-- START PAGE CONTENT -->
+    <div class="content">
+      <div class="container-fluid padding-25 sm-padding-10">
+        <!-- START ROW -->
+        <div class="row">
+          <div class="col-md-12 col-lg-12">
+            <div class="card-body">
+              <div class="page-title">
+                <h4>Transactions Metro Scanning Management</h4>
+              </div>
+              <div class="page-background">
+                <div class="table-responsive">
+                  <table class="table table-hover" id="tableWithSearch">
+                    <thead>
+                      <tr>
+                        <th class="no-sort wpx-30">
+                          <div class="checkbox check-success">
+                            <input type="checkbox" id="check-all">
+                            <label for="checkbox-agree"></label>
+                          </div>
+                        </th>
+                        <th><span class="wpx-160">User Name</span></th>
+                        <th>Profile Image</th>
+                        <th>Transaction Date & Time</th>
+                        <th>Transaction ID</th>
+                        <th>Amount Involved</th>
+                        <th>Transaction Status</th>
+                        <th><span class="wpx-150">Wallet Balance</span></th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th class="no-sort wpx-80">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="checkbox check-success  ">
+                            <input type="checkbox">
+                            <label for="checkbox-agree"></label>
+                          </div>
+                        </td>
+                        <td>Lorem Ipsum</td>
+                        <td><img src="assets/img/user.jpg" class="wpx-30"/></td>
+                        <td>22/03/2020, 12:00 PM</td>
+                        <td>TxNg684</td>
+                        <td class="text-danger">$45.00</td>
+                        <td>
+                          <span class="text-success">Success</span>
+                        </td>
+                        <td>$100.00</td>
+                        <td>22/03/2020, 12:00 PM</td>
+                        <td>23/03/2020, 11:00 PM</td>
+                        <td>
+                          <button class="btn btn-danger btn-sm" type="button" data-toggle="modal" data-target="#delete-modal"><i class="fa fa-trash-o"></i></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="checkbox check-success  ">
+                            <input type="checkbox">
+                            <label for="checkbox-agree"></label>
+                          </div>
+                        </td>
+                        <td>Lorem Ipsum</td>
+                        <td><img src="assets/img/user.jpg" class="wpx-30"/></td>
+                        <td>22/03/2020, 12:00 PM</td>
+                        <td>TxNg684</td>
+                        <td class="text-danger">$45.00</td>
+                        <td>
+                          <span class="text-danger">Failed</span>
+                        </td>
+                        <td>$100.00</td>
+                        <td>22/03/2020, 12:00 PM</td>
+                        <td>23/03/2020, 11:00 PM</td>
+                        <td>
+                          <button class="btn btn-danger btn-sm" type="button" data-toggle="modal" data-target="#delete-modal"><i class="fa fa-trash-o"></i></button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>   
+      </div> 
+    </div>
+    <app-footer></app-footer>
+  </div>
+</div>
+
+<!-- delete block -->
+<div id="delete-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>Are you sure want to delete this metro scanning?</h6>
+        <hr>
+        <button type="button" class="btn btn-sm btn-success mr-1" data-target="#delete-sccess-modal" data-toggle="modal" data-dismiss="modal">Delete</button>
+        <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- delete success -->
+<div id="delete-sccess-modal" class="modal fade">
+  <div class="modal-dialog modal-sm" data-dismiss="modal">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>Metro scanning deleted successfully.</h6>
+      </div>
+    </div>    
+  </div>
+</div>

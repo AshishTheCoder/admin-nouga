@@ -1,0 +1,273 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+    <div id="coursePage"></div>  
+    <!-- START PAGE CONTENT WRAPPER -->
+    <div class="page-content-wrapper ">
+      <!-- START PAGE CONTENT -->
+      <div class="content">
+        <div class="container-fluid padding-25 sm-padding-10">
+          <!-- START ROW -->
+          <div class="row">
+            <div class="col-md-12 col-lg-12">
+              <div class="card-body">
+                <div class="page-title">
+                    <h4>Booking Management</h4>
+                </div>
+                <div class="page-background">
+                    <div class="row">
+                        <div class="col-md-10" >
+                            <div class="search-container">
+                                <mat-form-field>
+                                <mat-label>Filter</mat-label>
+                                <input matInput (keyup)="applyFilter($event.target.value)" placeholder="search here...">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive mt-4">
+                        <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 table-striped table-bordered w-100">
+                      
+                          <!-- Position Column -->
+                          <ng-container matColumnDef="sno">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header class="serial-wd"> S.No </th>
+                            <td mat-cell *matCellDef="let element;let i = index"> {{ i+1 }} </td>
+                          </ng-container>
+
+                          <ng-container matColumnDef="id">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header class="serial-wd"> Booking Id </th>
+                            <td mat-cell *matCellDef="let element"> {{element.bookingId}} </td>
+                          </ng-container>
+                          <ng-container matColumnDef="studentname">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Student Name</th>
+                            <td mat-cell *matCellDef="let element"> {{element?.studentId?.name != 'N/A' ? element?.studentId?.name:''}} </td>
+                          </ng-container>          
+                          <ng-container matColumnDef="name">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Coach Name</th>
+                            <td mat-cell *matCellDef="let element"> {{element?.coachId?.name}} </td>
+                          </ng-container>
+
+                          <ng-container matColumnDef="coursename">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Course Title</th>
+                            <td mat-cell *matCellDef="let element"> {{element?.courseId?.title | titlecase}} </td>
+                          </ng-container>
+                          <ng-container matColumnDef="image">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Course Image </th>
+                            <td mat-cell *matCellDef="let element"> <img src="{{element?.courseId ? element?.courseId.image:'assets/img/bc.jpg'}}" style="width: 30px;height:30px;"> </td>
+                          </ng-container>
+                          <!-- <ng-container matColumnDef="payment">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Payment </th>
+                            <td mat-cell *matCellDef="let element"> {{element.totalPaidCharges}} </td>
+                          </ng-container> -->
+                          <ng-container matColumnDef="date">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header>Booking Date </th>
+                            <td mat-cell *matCellDef="let element"> {{ element?.slotDate != 0 ?  (element?.slotDate| date : 'dd-MM-yyyy') : ''}} </td>
+                          </ng-container>
+                          <ng-container matColumnDef="charges">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Total Charges </th>
+                            <td mat-cell *matCellDef="let element"> {{element.totalPaidCharges}} </td>
+                          </ng-container>
+                          <ng-container matColumnDef="status">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header> Booking Status </th>
+                            <td mat-cell *matCellDef="let element">
+                            <strong *ngIf='element?.bookingStatus == 0'>Pending</strong>  
+                            <strong *ngIf='element?.bookingStatus == 1'>Scheduled</strong>  
+                            <strong *ngIf='element?.bookingStatus == 2'>Completed</strong> 
+                            <strong *ngIf='element?.bookingStatus == 3'>Suspended</strong> 
+                            <strong *ngIf='element?.bookingStatus == 4'>UpComing</strong>  
+                            <strong *ngIf='element?.bookingStatus == 5'>Start Session</strong>  
+                            <strong *ngIf='element?.bookingStatus == 6'>Join Session</strong> 
+                            </td>
+                          </ng-container>
+      
+                          <ng-container matColumnDef="action">
+                            <th mat-header-cell *matHeaderCellDef class="wpx-165" mat-sort-header> Action </th>
+                            <td mat-cell *matCellDef="let element"> 
+                              <ng-container class="d-flex">
+                                <!-- <button data-toggle="modal" data-target="#edit" class="btn btn-sm btn-success"><i class="fa fa-pencil fs-13"></i></button> -->
+                                <button data-toggle="modal" data-target="#view" (click)='viewBooking(element)' class="btn btn-sm btn-primary"><i class="fa fa-eye fs-13"></i></button>
+                                <button data-toggle="modal" data-target="#delete-modal" (click)='viewBooking(element)' class="btn btn-sm btn-danger"><i class="fa fa-trash fs-13"></i></button>
+                              </ng-container>
+                            </td>
+                          </ng-container>
+                      
+                          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                        </table>
+                        
+                          
+                        </div>
+                        <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+                </div>
+              </div>   
+            </div> 
+        </div>
+        </div>
+        </div>
+      <app-footer></app-footer>
+    </div>
+  </div>
+  <!-- delete block -->
+<div id="delete-modal" class="modal fade">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+          <h6>Are you sure want to delete this booking?</h6>
+          <hr>
+          <button type="button" class="btn btn-sm btn-success mr-1" (click)="deleteBooking()" >Delete</button>
+          <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>    
+    </div>
+  </div>
+  <!-- delete success block -->
+  <div id="delete-sccess-modal" class="modal fade">
+    <div class="modal-dialog modal-sm" data-dismiss="modal">
+      <div class="modal-content">
+        <div class="modal-body text-center">
+          <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+          <h6>User "John deo" delete successfully.</h6>
+        </div>
+      </div>    
+    </div>
+  </div>                
+  <!-- The Modal -->
+<div class="modal fade" id="edit">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+      
+        <!-- Modal Header -->
+        <div class="modal-header bg-primary">
+          <h4 class="modal-title">Edit Booking Management</h4>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        
+        <!-- Modal body -->
+        <div class="modal-body">
+         <div class="user-view-content">
+          <form>
+              <div class="row">
+                <div class="col-sm-12">
+                  <div class="form-group">
+                      <label>Booking Name</label>
+                      <input type="text" class="form-control" placeholder="Name" name="title" required />      
+                    </div>
+                  <div class="form-group">
+                      <label>Payment</label>
+                      <input type="text" class="form-control" placeholder="Payment" name="arabicTitle" required />
+                  </div>
+                  <div class="form-group">
+                      <label>Total Charges</label> 
+                      <input type="text" class="form-control" placeholder="Charges" name="description" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Payment Status</label>
+                    <select class="form-control" id="sel1">
+                        <option>Active</option>
+                        <option>In Active</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                  <div class="img-box course-singleimg">
+                    <div class="img-box">
+                      <div class="img">
+                        <img id="blah" src="assets/img/pages_hero.jpg" class="imagefile" alt="your image" />
+                     
+                      </div>
+                      <label class="fileInput">
+                           Upload File
+                        <input type="file" (change)="singleFiles($event)"/>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="add-cousre-btn text-center">
+                      <button type='submit' class="btn btn-primary">Submit</button>
+                      <button type='button' data-dismiss="modal" class="btn btn-success" (click)="reset(f)">Cancel</button>
+                  </div>
+                </div>
+             </div>
+          </form>  
+           
+         </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="view">
+    <div class="modal-dialog modal-lg booking-view-modal">
+      <div class="modal-content">
+      
+        <!-- Modal Header -->
+        <div class="modal-header bg-primary">
+          <h4 class="modal-title">View Booking Management</h4>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        
+        <div class="modal-body">
+          <div class="row gutter-xs">
+              <div class="col-sm-12 text-center">
+
+                <strong>Booking Id:</strong> <h5>{{bookingData?.bookingId}}</h5>
+                  <!-- <img src="assets/img/bc.jpg" height="75" class="margin-bottom-15"> -->
+              </div>
+          </div>
+            <div class="row">
+              <div class="col-sm-12">
+              <div class="col-sm-6">
+                <strong>Booking Service:</strong> <h5>{{bookingData?.courseType == 0 ? "Question" : "Sesssion" }}</h5>
+              </div>
+              <div class="col-sm-6" *ngIf ="bookingData?.courseType == 0">
+                <strong>Reply:</strong> <h5>{{bookingData?.reply }}</h5>
+              </div>
+              <div class="col-sm-6" *ngIf ="bookingData?.courseType == 1">
+                <strong>Time Slot:</strong> <h5>{{bookingData?.timeSlot}}</h5>
+              </div>
+            </div>
+        </div>
+        
+          <div class="row gutter-xs mt-30">
+              <div class="col-md-4 full-height">
+                <h6>Student Details :</h6>
+                  <div class="details-box">
+                      <p><strong>Studemnt Name : </strong>{{bookingData?.studentId?.name !='N/A' ? bookingData?.studentId?.name : ''}}</p>
+                      <p><strong>Studemnt Email : </strong>{{bookingData?.studentId?.email !='N/A' ? bookingData?.studentId?.email : ''}}</p>
+                      <p><strong>Studemnt Profile : </strong><img src="{{studentImg}}" (click)='open(studentImg)' height="45" class="ayatakaar margin-bottom-5"></p>
+                      <p><strong>Studemnt Mobile No. : </strong>{{bookingData?.studentId?.mobile_number !='N/A' ? (bookingData?.studentId?.country_code + bookingData?.studentId?.mobile_number) : ''}}</p>
+                      <!-- <p><strong>Studemnt Status : </strong> Pending</p> -->
+                  </div>
+              </div>
+              <div class="col-md-4 full-height">
+                <h6>Course Details :</h6>
+                <div class="details-box">
+                   
+                  <!-- <p><strong>Course Id : </strong> #H5645</p> -->
+                  <p><strong>Course Title : </strong> {{bookingData?.courseId?.title !='N/A' ? (bookingData?.courseId?.title | titlecase) : ''}}</p>
+                  <p><strong>Couse Description : </strong>{{bookingData?.courseId?.description !='N/A' ? bookingData?.courseId?.description  : ''}}</p>
+                  <p><strong>Course Image : </strong><img src="{{courseImg}}" (click)='open(courseImg)' height="45" class="ayatakaar margin-bottom-5"></p>
+                </div>
+              </div>
+              <div class="col-md-4 full-height">
+                <h6>Coach Details :</h6>
+                <div class="details-box">
+                   
+                  <p><strong>Coach Name : </strong>{{bookingData?.coachId?.name !='N/A' ? (bookingData?.coachId?.name | titlecase) : ''}}</p>
+                  <p><strong>Coach Emailid : </strong>{{bookingData?.coachId?.email !='N/A' ? bookingData?.coachId?.email : ''}}</p>
+                  <p><strong>Coach Profile : </strong><img src="{{coachImg}}" (click)='open(coachImg)' height="45" class="ayatakaar margin-bottom-5"></p>
+                  <p><strong>Coach Mobile No. : </strong> {{bookingData?.coachId?.mobile_number !='N/A' ? (bookingData?.coachId?.country_code + bookingData?.coachId?.mobile_number) : ''}}</p>
+                </div>
+              </div>
+              <div class="col-md-12 text-center mt-20">
+                  <button type="button" data-dismiss="modal" class="btn btn-primary btn-sm margin-bottom-10">Exit</button>
+              </div>
+          </div>
+      </div>
+        
+      </div>
+    </div>
+  </div>

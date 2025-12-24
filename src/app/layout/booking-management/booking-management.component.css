@@ -1,0 +1,27 @@
+.form-control[readonly]{
+    background: #ffffff;
+    color: rgb(0, 0, 0);
+  }
+
+  .booking-view-modal{
+    width: 970px !important;
+    max-width: 1000px;
+  }
+  .details-box {
+    border: 1px solid #ccc;
+    padding: 12px;
+    border-radius: 4px;
+  }
+  .mt-20{
+    margin-top: 20px;
+  }
+  /* .lightboxOverlay{
+    z-index: 9999999999!important;
+  }
+  .lightbox{
+    z-index: 9999999999!important;
+  }
+  .ayatakaar{
+    width: 80px;
+    height: 50px;
+  } */

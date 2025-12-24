@@ -1,0 +1,58 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+  <div id="dashboardPage"></div>
+  <!-- START PAGE CONTENT WRAPPER -->
+  <div class="page-content-wrapper ">
+    <!-- START PAGE CONTENT -->
+    <div class="content">
+      <!-- START CONTAINER FLUID -->
+      <div class="container-fluid padding-25 sm-padding-10">
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-12 m-b-10 full-height">
+            <div class="card no-border">
+              <div class="card-body">
+                <!-- <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 mt-2">
+                  <input type="search" placeholder="Search"  (input)="search($event.target.value)" class="form-control search"/>
+                </div> -->
+                <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3 mt-2">
+                  <select [(ngModel)]="key" class="form-control" (change)="datafilter()">
+                    <option value="">Select Content type </option>
+                    <option value="term">Terms of Service </option>
+                    <option value="faq">Faq</option>
+                    <option value="help">Help</option>
+                    <option value="legal">Legal</option>
+                    <option value="contactUs">ContactUs</option>
+                  </select> 
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                  <app-ngx-editor [spellcheck]="true" [(ngModel)]="htmlContent"></app-ngx-editor>
+                  <div class="text-center mt-3">
+                    <button type="button" (click)="accept()" class="btn btn-success text-center margin-top-15">Save</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- END CONTAINER FLUID -->
+    </div>
+    <app-footer></app-footer>
+  </div>
+</div>
+
+<!-- delete modal -->
+<div id="delete-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-       text-center">
+        <h2><i class="fa fa-trash-o text-danger"></i></h2>
+        <h6>Are you sure you want to delete this user?</h6>
+        
+        <button class="btn btn-success btn-md" (click) = 'deleteuser()' data-dismiss="modal">Yes</button>
+        <button class="btn btn-danger btn-md" data-dismiss="modal">No</button>
+      </div>
+    </div>
+  </div>
+</div>

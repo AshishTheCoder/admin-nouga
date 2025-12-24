@@ -1,0 +1,232 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+  <div id="categoryPage"></div>  
+  <!-- START PAGE CONTENT WRAPPER -->
+  <div class="page-content-wrapper ">
+    <!-- START PAGE CONTENT -->
+    <div class="content">
+      <div class="container-fluid padding-25 sm-padding-10">
+        <!-- START ROW -->
+        <div class="row">
+          <div class="col-md-12 col-lg-12">
+            <div class="card-body">
+              <div class="page-title">
+                <h4>Bussiness User Management</h4>
+              </div>
+              <div class="page-background">
+                <div class="table-responsive">
+                  <table class="table table-hover" id="tableWithSearch">
+                    <thead>
+                      <tr>
+                        <!-- <th class="no-sort wpx-30">
+                          <div class="checkbox check-success">
+                            <input type="checkbox" id="check-all">
+                            <label for="checkbox-agree"></label>
+                          </div>
+                        </th> -->
+                        <th>S.No.</th>
+                        <th>Bussiness User Name</th>
+                        <th>Profile Image</th>
+                        <th>Email Address</th>
+                        <th>Contact Number</th>
+                        <th>Availability Status</th>
+                        <th><span class="wpx-110">Wallet Current Balance</span></th>
+                        <th><span class="wpx-120">Number Of Transaction Dene</span></th>
+                        <th>Qatar ID of CR Owner</th>
+                        <th>CR</th>
+                        <th class="no-sort wpx-80">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor='let user of userList;let i = index'>
+                        <td>
+                          {{i +1}}
+                          <!-- <div class="checkbox check-success  ">
+                            <input type="checkbox">
+                            <label for="checkbox-agree"></label>
+                          </div> -->
+                        </td>
+                        <td>{{user.name}}</td>
+                        <td>
+                          <img class="img-responsive" src="{{profileImage?baseUrl+user?.profileImage:assets/img/user.jpg}}" width="40px;">
+                        </td>
+                        <td>{{user?.email}}</td>
+                        <td>{{user?.mobile_number}}</td>
+                        <td><span class="text-success">Active</span></td>
+                        <td>$456.00</td>
+                        <td>12</td>
+                        <td>#GJGDF7451</td>
+                        <td>#GJGDF7451</td>
+                        <td>
+                          <span class="d-flex">
+                            <button class="btn btn-info btn-sm" type="button" data-toggle="modal" data-target="#view-modal"><i class="fa fa-eye"></i></button>
+                            <button class="btn btn-success btn-sm" type="button" data-toggle="modal" data-target="#block-modal"><i class="fa fa-toggle-off"></i></button>
+                            <button class="btn btn-danger btn-sm" type="button" data-toggle="modal" data-target="#delete-modal"><i class="fa fa-trash-o"></i></button>
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>   
+      </div> 
+    </div>
+    <app-footer></app-footer>
+  </div>
+</div>
+
+<!-- view block -->
+<div id="view-modal" class="modal fade">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <div class="row gutter-xs">
+          <div class="col-12 col-sm-6 col-md-6">
+            <label class="bold d-block">CR Number</label> #00000000
+          </div>
+          <div class="col-12 col-sm-6 col-md-6">
+            <label class="bold d-block">Qatar ID</label> #00000000
+          </div>
+          <div class="col-12 col-sm-12 col-md-12 text-center mt-3 mb-2">
+            <div class="thumbnail-wrapper whpx-80 mx-auto circular d-inline-block">
+              <img src="assets/img/user.jpg" class="img-respomsive"/>
+            </div>
+            <h6>John Deo</h6>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6">
+            <label>Email ID</label>
+            <p>xyz@gmail.com</p>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6">
+            <label>Mobile Number</label>
+            <p>999990000</p>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12">
+            <h6>Wallet Current Balance: $456</h6>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12">
+            <h6>Bussiness Details</h6>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6">
+            <label>Display Name</label>
+            <p>John Deo</p>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6">
+            <label>Bussiness Category</label>
+            <p>Lorem Ipsum</p>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6">
+            <label>Bussiness Sub-Category</label>
+            <p>Lorem Ipsum</p>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12">
+            <h6>Bank Details</h6>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6">
+            <label>Bank Name</label>
+            <p>PNB</p>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6">
+            <label>Account Number</label>
+            <p>xxxx xxxx xxxx xxxx</p>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6">
+            <label>IFSC/Swift Code</label>
+            <p>XXX000</p>
+          </div>
+          <div class="col-12 col-sm-6 col-md-6">
+            <label>Account Holder Name</label>
+            <p>John Deo</p>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12 text-center">
+            <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>    
+  </div>
+</div>
+
+<!-- delete block -->
+<div id="delete-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>Are you sure want to delete this user?</h6>
+        <hr>
+        <button type="button" class="btn btn-sm btn-success mr-1" data-target="#delete-sccess-modal" data-toggle="modal" data-dismiss="modal">Delete</button>
+        <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- delete success block -->
+<div id="delete-sccess-modal" class="modal fade">
+  <div class="modal-dialog modal-sm" data-dismiss="modal">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>User "John deo" delete successfully.</h6>
+      </div>
+    </div>    
+  </div>
+</div>
+
+<!-- block modal -->
+<div id="block-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-warning fs-30 fa fa-toggle-on mb-3"></i>
+        <h6>Are you sure want to block?</h6>
+        <hr>
+        <button type="button" class="btn btn-sm btn-success mr-1" data-target="#block-sccess-modal" data-toggle="modal" data-dismiss="modal">Block</button>
+        <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+      </div>
+    </div>    
+  </div>
+</div>
+
+<!-- block success block -->
+<div id="block-sccess-modal" class="modal fade">
+  <div class="modal-dialog modal-sm" data-dismiss="modal">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>User "John deo" block successfully.</h6>
+      </div>
+    </div>    
+  </div>
+</div>
+
+<!-- unblock modal -->
+<div id="unblock-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-success fs-30 fa fa-toggle-off mb-3"></i>
+        <h6>Are you sure want to unblock?</h6>
+        <hr>
+        <button type="button" class="btn btn-sm btn-success mr-1" data-target="#unblock-sccess-modal" data-toggle="modal" data-dismiss="modal">Unblock</button>
+        <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+      </div>
+    </div>     
+  </div>
+</div>
+<!-- block success block -->
+<div id="unblock-sccess-modal" class="modal fade">
+  <div class="modal-dialog modal-sm" data-dismiss="modal">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>User "John deo" unblock successfully.</h6>
+      </div>
+    </div>    
+  </div>
+</div>

@@ -1,0 +1,284 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+  <div id="categoryPage"></div>  
+  <!-- START PAGE CONTENT WRAPPER -->
+  <div class="page-content-wrapper ">
+    <!-- START PAGE CONTENT -->
+    <div class="content">
+      <div class="container-fluid padding-25 sm-padding-10">
+        <!-- START ROW -->
+        <div class="row">
+          <div class="col-md-12 col-lg-12">
+            <div class="card-body">
+              <div class="page-title">
+                <h4>Bussiness Category Management</h4>
+              </div>
+              <div class="page-background">
+                <div class="text-right mb-4">
+                  <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#add-category">Add New Category</button>
+                  <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#add-sub-category">Add Sub-Category</button>
+                </div> 
+                <div class="table-responsive">
+                  <table class="table table-hover" id="tableWithSearch">
+                    <thead>
+                      <tr>
+                        <th class="no-sort wpx-30">
+                          <div class="checkbox check-success">
+                            <input type="checkbox" id="check-all">
+                            <label for="checkbox-agree"></label>
+                          </div>
+                        </th>
+                        <th>Category Name</th>
+                        <th class="no-sort wpx-120">View Sub-Category</th>
+                        <th class="no-sort wpx-80">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <div class="checkbox check-success  ">
+                            <input type="checkbox">
+                            <label for="checkbox-agree"></label>
+                          </div>
+                        </td>
+                        <td>Lorem Ipsum</td>
+                        <td>
+                          <button class="btn btn-info btn-sm" type="button" data-toggle="modal" data-target="#view-modal"><i class="fa fa-eye"></i></button>
+                        </td>
+                        <td>
+                          <span class="d-flex">
+                            <button class="btn btn-success btn-sm" type="button" data-toggle="modal" data-target="#edit-modal"><i class="fa fa-pencil"></i></button>
+                            <button class="btn btn-danger btn-sm" type="button" data-toggle="modal" data-target="#delete-modal"><i class="fa fa-trash-o"></i></button>
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="checkbox check-success  ">
+                            <input type="checkbox">
+                            <label for="checkbox-agree"></label>
+                          </div>
+                        </td>
+                        <td>Lorem Ipsum</td>
+                        <td>
+                          <button class="btn btn-info btn-sm" type="button" data-toggle="modal" data-target="#view-modal"><i class="fa fa-eye"></i></button>
+                        </td>
+                        <td>
+                          <span class="d-flex">
+                            <button class="btn btn-success btn-sm" type="button" data-toggle="modal" data-target="#edit-modal"><i class="fa fa-pencil"></i></button>
+                            <button class="btn btn-danger btn-sm" type="button" data-toggle="modal" data-target="#delete-modal"><i class="fa fa-trash-o"></i></button>
+                          </span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <div class="checkbox check-success  ">
+                            <input type="checkbox">
+                            <label for="checkbox-agree"></label>
+                          </div>
+                        </td>
+                        <td>Lorem Ipsum</td>
+                        <td>
+                          <button class="btn btn-info btn-sm" type="button" data-toggle="modal" data-target="#view-modal"><i class="fa fa-eye"></i></button>
+                        </td>
+                        <td>
+                          <span class="d-flex">
+                            <button class="btn btn-success btn-sm" type="button" data-toggle="modal" data-target="#edit-modal"><i class="fa fa-pencil"></i></button>
+                            <button class="btn btn-danger btn-sm" type="button" data-toggle="modal" data-target="#delete-modal"><i class="fa fa-trash-o"></i></button>
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>   
+      </div> 
+    </div>
+    <app-footer></app-footer>
+  </div>
+</div>
+
+
+<!-- view block -->
+<div id="view-modal" class="modal fade">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="row gutter-xs">
+          <div class="col-12 col-sm-12 col-md-12 mb-2">
+            <h6>Sub-Category</h6>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12 mb-2">
+            <input type="search" class="form-control" placeholder="Search Here..."/>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12">
+            <table class="table mb-3">
+              <tr>
+                <td>Sub-Category Name</td>
+                <td class="wpx-60 nowrap">
+                  <a data-target="#add-sub-category" data-toggle="modal" class="fa fa-pencil text-success mr-2"></a>
+                  <a data-target="#delete-modal" data-toggle="modal" class="fa fa-trash-o text-danger"></a>
+                </td>
+              </tr>
+              <tr>
+                <td>Sub-Category Name</td>
+                <td class="wpx-60 nowrap">
+                  <a data-target="#add-sub-category" data-toggle="modal" class="fa fa-pencil text-success mr-2"></a>
+                  <a data-target="#delete-modal" data-toggle="modal" class="fa fa-trash-o text-danger"></a>
+                </td>
+              </tr>
+              <tr>
+                <td>Sub-Category Name</td>
+                <td class="wpx-60 nowrap">
+                  <a data-target="#add-sub-category" data-toggle="modal" class="fa fa-pencil text-success mr-2"></a>
+                  <a data-target="#delete-modal" data-toggle="modal" class="fa fa-trash-o text-danger"></a>
+                </td>
+              </tr>
+              <tr>
+                <td>Sub-Category Name</td>
+                <td class="wpx-60 nowrap">
+                  <a data-target="#add-sub-category" data-toggle="modal" class="fa fa-pencil text-success mr-2"></a>
+                  <a data-target="#delete-modal" data-toggle="modal" class="fa fa-trash-o text-danger"></a>
+                </td>
+              </tr>
+              <tr>
+                <td>Sub-Category Name</td>
+                <td class="wpx-60 nowrap">
+                  <a data-target="#add-sub-category" data-toggle="modal" class="fa fa-pencil text-success mr-2"></a>
+                  <a data-target="#delete-modal" data-toggle="modal" class="fa fa-trash-o text-danger"></a>
+                </td>
+              </tr>
+              <tr>
+                <td>Sub-Category Name</td>
+                <td class="wpx-60 nowrap">
+                  <a data-target="#add-sub-category" data-toggle="modal" class="fa fa-pencil text-success mr-2"></a>
+                  <a data-target="#delete-modal" data-toggle="modal" class="fa fa-trash-o text-danger"></a>
+                </td>
+              </tr>
+            </table>
+          </div>
+          <div class="col-12 col-sm-12 col-md-12 text-center">
+            <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>    
+  </div>
+</div>
+
+<!-- add category -->
+<div id="add-category" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body">
+        <h6>Add Category</h6>
+        <form>
+          <div class="form-group">
+            <input type="text" class="form-control" placeholder="Enter Category Name"/>
+          </div>
+          <div class="text-center">
+            <button type="button" class="btn btn-sm btn-success mr-1" data-target="#add-sccess-modal" data-toggle="modal" data-dismiss="modal">Save</button>
+            <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- add sub category -->
+<div id="add-sub-category" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body">
+        <h6>Add Sub-Category</h6>
+        <form>
+          <div class="form-group">
+            <input type="text" class="form-control" placeholder="Enter Sub-Category Name"/>
+          </div>
+          <div class="form-group">
+            <select class="form-control">
+              <option hidden value="">Select Category</option>
+              <option value="Category 1">Category 1</option>
+              <option value="Category 2">Category 2</option>
+            </select>
+          </div>
+          <div class="text-center">
+            <button type="button" class="btn btn-sm btn-success mr-1" data-target="#add-sccess-modal" data-toggle="modal" data-dismiss="modal">Save</button>
+            <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- add success -->
+<div id="add-sccess-modal" class="modal fade">
+  <div class="modal-dialog modal-sm" data-dismiss="modal">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-success fs-30 fa fa-plus-circle mb-3"></i>
+        <h6>Category added successfully.</h6>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- edit modal -->
+<div id="edit-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body">
+        <h6>Edit Category</h6>
+        <form>
+          <div class="form-group">
+            <input type="text" class="form-control" placeholder="Enter Category Name"/>
+          </div>
+          <div class="text-center">
+            <button type="button" class="btn btn-sm btn-success mr-1" data-target="#edit-sccess-modal" data-toggle="modal" data-dismiss="modal">Save</button>
+            <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- edit success -->
+<div id="edit-sccess-modal" class="modal fade">
+  <div class="modal-dialog modal-sm" data-dismiss="modal">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-success fs-30 fa fa-pencil mb-3"></i>
+        <h6>Category edited successfully.</h6>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- delete block -->
+<div id="delete-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>Are you sure want to delete this category?</h6>
+        <hr>
+        <button type="button" class="btn btn-sm btn-success mr-1" data-target="#delete-sccess-modal" data-toggle="modal" data-dismiss="modal">Delete</button>
+        <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- delete success -->
+<div id="delete-sccess-modal" class="modal fade">
+  <div class="modal-dialog modal-sm" data-dismiss="modal">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>Category deleted successfully.</h6>
+      </div>
+    </div>    
+  </div>
+</div>

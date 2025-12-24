@@ -1,0 +1,66 @@
+/*
+
+* Override Pages default styles or create your own styles here
+
+*/
+
+.checkbox {
+    position: relative;
+}
+
+.checkbox input {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+}
+.custom {
+    width: 173%
+}
+.checkbox .label-check {
+    width: 20px;
+    height: 20px;
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    border: 1px solid #888;
+}
+
+.checkbox input+.label-check:after {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 10px;
+    height: 5px;
+    border-left: 2px solid #333;
+    border-bottom: 2px solid #333;
+    opacity: 0;
+    visibility: hidden;
+    transition: all ease-in-out .3s;
+    -webkit-transition: all ease-in-out .3s;
+    -moz-transition: all ease-in-out .3s;
+    transform: translate(-50%, -50%) rotate(-45deg) scale(1.5);
+    -webkit-transform: translate(-50%, -50%) rotate(-45deg) scale(1.5);
+    -moz-transform: translate(-50%, -50%) rotate(-45deg) scale(1.5);
+}
+
+.checkbox input[type=radio]+.label-check {
+    border-radius: 100%;
+}
+
+.checkbox input[type=radio]+.label-check:after {
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border: 0px;
+    border-radius: 100%;
+    background-color: #000;
+}
+
+.checkbox input:checked+.label-check:after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+    -webkit-transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+    -moz-transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+}

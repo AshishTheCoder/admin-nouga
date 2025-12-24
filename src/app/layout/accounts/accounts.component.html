@@ -1,0 +1,162 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+  <!-- START PAGE CONTENT WRAPPER -->
+  <div id="accountPage"></div>
+  <div class="page-content-wrapper">
+    <!-- START PAGE CONTENT -->
+    <div class="content">
+        <div class="container-fluid padding-25 sm-padding-10">
+            <!-- START ROW -->
+            <div class="row">
+                <div class="col-md-12 col-lg-12">
+                    <div class="card-body">
+                        <div class="page-title">
+                            <h4>Accounts</h4>
+                         </div>
+                         <div class="page-background">
+                             <div class="row">
+                                 <div class="col-md-3">
+                                    <div class="form-group">
+                                        <select class="form-control">
+                                            <option>country</option>
+                                            <option>city</option>
+                                            <option>others</option>
+                                        </select>
+                                    </div>
+                                 </div>
+                                 <!-- <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="d-flex text-dark pull-left mr-3">
+                                            From <input type="text" class="form-control ml-2 mr-2 wpx85" autocomplete="off" id="start_date"><i class="fa fa-calendar mt-1"></i>
+                                            </label>
+                                            <label class="d-flex text-dark pull-left ml-2 mr-3">
+                                            To <input type="text" class="form-control ml-2 mr-2 wpx85" autocomplete="off" id="end_date"><i class="fa fa-calendar mt-1"></i>
+                                        </label>
+                                    </div>
+                                </div> -->
+                             </div>
+                             <div class="table-responsive">
+                                <table class="table table-hover demo-table-search" id="tableWithSearch">
+                                    <thead>
+                                        <tr>
+                                        <th>
+                                        <div class="checkbox check-success  ">
+                                        <input type="checkbox" value="1" id="check-all">
+                                        <label for="checkbox-agree"></label>
+                                        </div>
+                                        </th>
+                                        <th>User Id</th>
+                                        <th>User's Name</th>
+                                        <th>Mobile</th>
+                                        <th>City</th>
+                                        <th>Gender</th>
+                                        <th>Last Login</th>
+                                        <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="checkbox check-success  ">
+                                                    <input type="checkbox" value="1">
+                                                    <label for="checkbox-agree"></label>
+                                                </div>
+                                            </td>
+                                            <td>165132</td>
+                                            <td><img src="assets/img/user.jpg" class="img-responsive mr-2" width="40px;">rohit</td>
+                                            <td>abc@gmail.com</td>
+                                            <td>Delhi</td>
+                                            <td>data</td>
+                                            <td>data</td>
+                                            <td>
+                                                <span class="d-flex">
+                                                    <button class="btn btn-success btn-sm mr-2" routerLink="/view-accounts" type="submit"><i class="fa fa-eye" aria-hidden="true"></i></button>
+                                                    <!-- <button class="btn btn-primary btn-sm mr-2" routerLink="/edit-sub-admin" type="submit"><i class="fa fa-pencil" aria-hidden="true"></i></button> -->
+                                                    <button class="btn btn-danger btn-sm mr-2" data-toggle="modal" data-target="#delete-modal" type="submit"><i class="fa fa-trash-o" aria-hidden="true"></i></button>
+                                                    <button class="btn btn-warning btn-sm mr-2" data-toggle="modal" data-target="#block-modal" type="submit"><i class="fa fa-ban" aria-hidden="true"></i></button>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>   
+        </div> 
+    </div>
+    <app-footer></app-footer>
+  </div>
+</div>
+
+<!-- delete block -->
+<div id="delete-modal" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="text-center">  
+            </div>
+            <div class="modal-body text-center">
+                <div class="row">
+                <div class="col-md-12">
+                    <i class="text-danger fs-34 d-inline-block ti-trash mb-4"></i>
+                    <h6>Are you sure want to delete?</h6>
+                </div>
+                </div>
+                <hr />
+                <div class="row m-t-15">
+                <div class="col-sm-12">
+                    <button type="button" class="btn btn-sm btn-success mr-1" data-target="#delete-sccess-modal" data-toggle="modal" data-dismiss="modal">Delete</button>
+                    <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+                </div>
+                </div>
+            </div>
+        </div>    
+    </div>
+  </div>
+
+<!-- block modal -->
+<div id="block-modal" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+            <div class="row">
+                <div class="col-md-12">
+                <i class="text-warning fs-34 d-inline-block ti-link mb-4"></i>
+                <h6>Are you sure want to block?</h6>
+                </div>
+            </div>
+            <hr />
+            <div class="row m-t-15">
+                <div class="col-sm-12">
+                <button type="button" class="btn btn-sm btn-success mr-1" data-target="#block-sccess-modal" data-toggle="modal" data-dismiss="modal">Block</button>
+                <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+            </div>
+        </div>    
+    </div>
+</div>
+<!-- unblock modal -->
+<div id="unblock-modal" class="modal fade" role="dialog">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <div class="row">
+                <div class="col-md-12">
+                    <i class="text-success fs-34 d-inline-block ti-unlink mb-4"></i>
+                    <h6>Are you sure want to unblock?</h6>
+                </div>
+                </div>
+                <hr />
+                <div class="row m-t-15">
+                <div class="col-sm-12">
+                    <button type="button" class="btn btn-sm btn-success mr-1" data-target="#unblock-sccess-modal" data-toggle="modal" data-dismiss="modal">Unblock</button>
+                    <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+                </div>
+                </div>
+            </div>
+        </div>     
+    </div>
+</div>

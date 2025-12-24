@@ -1,0 +1,370 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+  <div id="coursePage"></div>  
+  <!-- START PAGE CONTENT WRAPPER -->
+  <div class="page-content-wrapper ">
+    <!-- START PAGE CONTENT -->
+    <div class="content">
+      <div class="container-fluid padding-25 sm-padding-10">
+        <!-- START ROW -->
+        <div class="row">
+          <div class="col-md-12 col-lg-12">
+            <div class="card-body">
+              <div class="page-title">
+                <h4>Course Management</h4>
+              </div>
+              <div class="page-background">
+                <div class="row">
+                    <div class="col-md-10" >
+                        <div class="search-container">
+                            <mat-form-field>
+                            <mat-label>Filter</mat-label>
+                            <input matInput (keyup)="applyFilter($event)" placeholder="search here...">
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                        <label></label>
+                        <div class="add-course text-right">
+                            <button class="btn btn-primary" (click)="getKey(0)" data-toggle="modal" data-target="#addCourse">Add Course</button>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive mt-4">
+                  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 table-striped table-bordered w-100">
+                
+                    <!-- Position Column -->
+                    <ng-container matColumnDef="id">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header class="serial-wd"> Course Id </th>
+                      <td mat-cell *matCellDef="let element;let i = index"> {{i +1}} </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="title">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header> Course Title</th>
+                      <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="description">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header> Course Description </th>
+                      <td mat-cell *matCellDef="let element"> {{element.description}} </td>
+                    </ng-container>
+                    
+                    <ng-container matColumnDef="image">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header> Image </th>
+                        <td mat-cell *matCellDef="let element"> <img src="{{element.image}}" style="width: 30px;height:30px;"> </td>
+                      </ng-container>
+
+                    <ng-container matColumnDef="action">
+                      <th mat-header-cell *matHeaderCellDef class="wpx-165" mat-sort-header> Action </th>
+                      <td mat-cell *matCellDef="let element"> 
+                        <ng-container class="d-flex">
+                          <button data-toggle="modal" data-target="#edit" (click)="viewUser(element,0)" class="btn btn-sm btn-success"><i class="fa fa-pencil fs-13"></i></button>
+                          <button data-toggle="modal" data-target="#view2" (click)="getSubCourseList(element)" class="btn btn-sm btn-primary"><i class="fa fa-eye fs-13"></i></button>
+                          <button data-toggle="modal" data-target="#delete-modal" (click)="viewUser(element,0)" class="btn btn-sm btn-danger"><i class="fa fa-trash fs-13"></i></button>
+                        </ng-container>
+                      </td>
+                    </ng-container>
+                
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                  </table>
+                  
+                    
+                  </div>
+                  <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+              </div>
+            </div>
+          </div>
+        </div>   
+      </div> 
+    </div>
+    <app-footer></app-footer>
+  </div>
+</div>
+<div class="modal fade" id="view2">
+  <div class="modal-dialog modal-lg booking-view-modal">
+    <div class="modal-content">
+    
+      <!-- Modal Header -->
+      <div class="modal-header bg-primary">
+        <h4 class="modal-title">View Course Details</h4>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="row gutter-xs">
+            <div class="col-sm-12 text-center">
+                <img src="{{courseData?.image !='N/A' ? courseData?.image : 'assets/img/bc.jpg'}}" height="75" class="margin-bottom-15">
+                <h5>{{courseData?.title}}</h5>
+            </div>
+        </div>
+        <div class=" row gutter-xs mt-30 ">
+            <div class="col-md-6 full-height mb-3" >
+             <!-- <div class="card" style="width: 14rem;"> -->
+              <!-- <div class="card-body"> -->
+              <!-- <h5 class="card-title">Session Details :</h5> -->
+                <div class="details-box">
+                    <p class="card-text"><strong>Arabic Title : </strong>  {{courseData?.arabicTitle}}</p>
+                    <p class="card-text"><strong>Arabic Description : </strong>{{courseData?.arabicDescription}}</p>
+                </div>
+
+                <!-- </div> -->
+              <!-- </div> -->
+            </div>
+            </div>
+           
+            <div class="col-md-12 text-center mt-20">
+              <button type="button" data-dismiss="modal" class="btn btn-primary btn-sm margin-bottom-10">Exit</button>
+            </div>
+              </div>
+    </div>
+      
+    </div>
+  </div>
+<!-- </div> -->
+<!-- delete block -->
+<div id="delete-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>Are you sure want to delete this course?</h6>
+        <hr>
+        <button type="button" class="btn btn-sm btn-success mr-1" (click)="deleteCourse()" >Delete</button>
+        <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- delete success block -->
+<div id="delete-sccess-modal" class="modal fade">
+  <div class="modal-dialog modal-sm" data-dismiss="modal">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>User "John deo" delete successfully.</h6>
+      </div>
+    </div>    
+  </div>
+</div>
+
+<!-- The Modal -->
+<div class="modal fade" id="addCourse" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog modal-md">
+    <div class="modal-content">
+    
+      <!-- Modal Header -->
+      <div class="modal-header bg-primary">
+        <h4 *ngIf="!key" class="modal-title">Add Course Management</h4>
+        <h4 *ngIf="key" class="modal-title">Add Sub Course Management</h4>
+        <button type="button" class="close" data-dismiss="modal"  (click)="reset(f)">&times;</button>
+      </div>
+      
+      <!-- Modal body -->
+      <div class="modal-body">
+       <div class="user-view-content">
+        <form name="form" (ngSubmit)="f.form.valid && addCourse(f)" #f="ngForm">
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="form-group">
+                    <label>Course Title English</label>
+                    <input type="text" class="form-control" placeholder="Title English" name="title" [(ngModel)]="model.title" #title="ngModel" [ngClass]="{ 'is-invalid': f.submitted && title.invalid }" required />
+                    <div *ngIf="f.submitted && title.invalid" class="invalid-feedback">
+                        <div *ngIf="title.errors.required">English title is required</div>
+                    </div>                
+                  </div>
+                <div class="form-group">
+                    <label>Course Title Arabic</label>
+                    <input type="text" class="form-control" placeholder="Title Arabic" name="arabicTitle" [(ngModel)]="model.arabicTitle" #arabicTitle="ngModel" [ngClass]="{ 'is-invalid': f.submitted && arabicTitle.invalid }" required />
+                    <div *ngIf="f.submitted && arabicTitle.invalid" class="invalid-feedback">
+                        <div *ngIf="arabicTitle.errors.required">Arabic title is required</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Course Description English</label>
+                    <input type="text" class="form-control" placeholder="Description English" name="description" [(ngModel)]="model.description" #description="ngModel" [ngClass]="{ 'is-invalid': f.submitted && description.invalid }" required />
+                    <div *ngIf="f.submitted && description.invalid" class="invalid-feedback">
+                        <div *ngIf="description.errors.required">English description is required</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                  <label>Course Description Arabic</label>
+                  <input type="text" class="form-control" placeholder="Description Arabic" name="arabicDescription" [(ngModel)]="model.arabicDescription" #arabicDescription="ngModel" [ngClass]="{ 'is-invalid': f.submitted && arabicDescription.invalid }" required />
+                  <div *ngIf="f.submitted && arabicDescription.invalid" class="invalid-feedback">
+                      <div *ngIf="arabicDescription.errors.required">Arabic description is required</div>
+                  </div>                
+                </div>
+                <div class="form-group">
+                <div *ngIf="!key" class="img-box course-singleimg">
+                  <div class="img-box">
+                    <div class="img">
+                      <img id="blah" src="assets/img/pages_hero.jpg" class="imagefile" alt="your image" />
+                   
+                    </div>
+                    <label  class="fileInput">
+                         Upload File
+                      <input type="file" (change)="singleFiles($event)"/>
+                    </label>
+                    <div *ngIf='image == "-1"' class="invalidFeedback">
+                      {{imgMsg}}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+              <div class="col-sm-12">
+                <div class="add-cousre-btn text-center">
+                    <button type='submit' class="btn btn-primary">Submit</button>
+                    <button type='button' data-dismiss="modal" class="btn btn-success" (click)="reset(f)">Cancel</button>
+                </div>
+              </div>
+           </div>
+        </form>  
+         
+       </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+<!-- The Modal -->
+<div class="modal fade" id="edit">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+      
+        <!-- Modal Header -->
+        <div class="modal-header bg-primary">
+          <h4 *ngIf="!key" class="modal-title">Edit Course Management</h4>
+          <h4 *ngIf="key" class="modal-title">Edit Sub Course Management</h4>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        
+        <!-- Modal body -->
+        <div class="modal-body">
+         <div class="user-view-content">
+          <form (ngSubmit)="edit.form.valid && updateCourse(edit)" #edit="ngForm">
+              <div class="row">
+                <div class="col-sm-12">
+                  <div class="form-group">
+                      <label>Course Title English</label>
+                      <input type="text" class="form-control" placeholder="Title English" name="title" [(ngModel)]="model.title" #title="ngModel" [ngClass]="{ 'is-invalid': edit.submitted && title.invalid }" required />
+                      <div *ngIf="edit.submitted && title.invalid" class="invalid-feedback">
+                          <div *ngIf="title.errors.required">English title is required</div>
+                      </div>                
+                  </div>
+                  <div class="form-group">
+                      <label>Course Title Arabic</label>
+                      <input type="text" class="form-control" placeholder="Title Arabic" name="arabicTitle" [(ngModel)]="model.arabicTitle" #arabicTitle="ngModel" [ngClass]="{ 'is-invalid': edit.submitted && arabicTitle.invalid }" required />
+                      <div *ngIf="edit.submitted && arabicTitle.invalid" class="invalid-feedback">
+                          <div *ngIf="arabicTitle.errors.required">Arabic title is required</div>
+                      </div>                
+                  </div>
+                  <div class="form-group">
+                      <label>Course Description English</label>
+                      <input type="text" class="form-control" placeholder="Description English" name="description" [(ngModel)]="model.description" #description="ngModel" [ngClass]="{ 'is-invalid': edit.submitted && description.invalid }" required />
+                      <div *ngIf="edit.submitted && description.invalid" class="invalid-feedback">
+                          <div *ngIf="description.errors.required">Description is required</div>
+                      </div>                                  
+                    </div>
+                  <div class="form-group">
+                      <label>Course Description Arabic</label>
+                      <input type="text" class="form-control" placeholder="Description Arabic" name="arabicDescription" [(ngModel)]="model.arabicDescription" #arabicDescription="ngModel" [ngClass]="{ 'is-invalid': edit.submitted && arabicDescription.invalid }" required />
+                      <div *ngIf="edit.submitted && arabicDescription.invalid" class="invalid-feedback">
+                          <div *ngIf="arabicDescription.errors.required">Arabic Description is required</div>
+                      </div>                
+                  </div>
+                  <div *ngIf="!key" class="img-box course-singleimg">
+                    <div class="img-box">
+                      <div class="img">
+                        <img id="blah" src="{{model.image?model.image: 'assets/img/pages_hero.jpg'}}" class="imagefile" alt="your image" />
+                     
+                      </div>
+                      <label  class="fileInput">
+                           Upload File
+                        <input type="file" (change)="singleFiles($event)"/>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-12">
+                  <div class="add-cousre-btn text-center mt-4">
+                      <button type="submit" class="btn btn-primary">Submit</button>
+                      <button type="button" data-dismiss="modal" class="btn btn-success">Cancel</button>
+                  </div>
+                </div>
+             </div>
+          </form>  
+           
+         </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- The Modal -->
+<div class="modal fade" id="view">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+    
+      <!-- Modal Header -->
+      <div class="modal-header bg-primary">
+        <h4 class="modal-title">Sub Course Management View</h4>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+      
+      <!-- Modal body -->
+      <div class="modal-body">
+       <div class="user-view-content">
+         <div class="view-innercontent mt-2">
+           <!-- <div class="row">
+             <div class="col-sm-12">
+              <div><strong>Joining Date</strong> : <span>23rd August 2019</span></div>
+              <div><strong>User Name</strong> : <span>Charlie</span></div>
+              <div><strong>Email Id</strong> : <span>charlie@domain.com</span></div>
+              <div><strong>Contact Number</strong> : <span>+00 000 0000</span></div>
+             </div>
+           </div> -->
+           <div class="row">
+             <div class="col-sm-12">
+              <div class="table-responsive">
+                <table id="dt-table" class="table table-striped table-bordered nowrap">
+                  <thead>
+                    <tr>
+                      <th class="no-sort">S.No. </th>
+                      <th>Title</th>
+                      <th>Description</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let course of subCourseList;let i = index">
+                      <td>{{i +1}}</td>  
+                      <td>{{course.title}}</td>
+                      <td>{{course.description}}</td>
+                      <td>
+                        <button data-toggle="modal" data-target="#edit" (click)="viewUser(course,1)" class="btn btn-sm btn-success"><i class="fa fa-pencil fs-13"></i></button>
+                        <button data-toggle="modal" data-target="#delete-modal" (click)="viewUser(course,1)" class="btn btn-sm btn-danger"><i class="fa fa-trash fs-13"></i></button>
+                      </td>
+                    </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+             </div>
+             <div class="col-sm-12">
+              <div class="add-cousre-btn text-right mt-4">
+                  <button type="button" class="btn btn-primary" (click)="getKey(1)" data-toggle="modal" data-target="#addCourse">Add Sub Course</button>
+              </div>
+            </div>
+           </div>
+         </div>
+       </div>
+      </div>
+      
+    </div>
+  </div>
+</div>

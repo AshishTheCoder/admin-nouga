@@ -1,0 +1,201 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+  <div id="dashboardPage"></div>
+  <!-- START PAGE CONTENT WRAPPER -->
+  <div class="page-content-wrapper ">
+    <!-- START PAGE CONTENT -->
+    <div class="content">
+      <!-- START CONTAINER FLUID -->
+      <div class="container-fluid padding-25 sm-padding-10">
+        <!-- START ROW -->
+        <div class="row">
+          <div class="col-12 col-sm-6 col-md-4 mb-3 full-height">
+            <!-- START WIDGET D3 widget_graphTileFlat-->
+            <div class="card no-border">
+              <div class="card-body row no-gutter">
+                <div class="col-5 col-sm-5 col-md-5">
+                  <div class="card-title text-black hint-text dashboard-title">
+                    <h6 class="fw-500 all-caps">Total Students</h6>
+                    <h4>{{dashboard?.totalStudents}}</h4>
+                  </div>
+                </div>
+                <div class="col-7 col-sm-7 col-md-7">
+                  <!-- <h3 class="m-0 p-b-5 text-primary"><i class="fa fa-users"></i>{{dashboard?.totalStudents}}</h3> -->
+                  <div class="dashboard-recently clearfix">
+                    <span class="pull-left text-info">Recently Joined</span>
+                    <span class="pull-right">{{dashboard?.recentStudents}}</span>
+                  </div>
+                  <div class="dashboard-recently clearfix mt-3">
+                    <span class="pull-left text-success">Active</span>
+                    <span class="pull-right">{{dashboard?.activeStudents}}</span>
+                  </div>
+                  <div class="dashboard-recently clearfix mt-3">
+                    <span class="pull-left text-danger">InActive</span>
+                    <span class="pull-right">{{dashboard?.totalStudents -dashboard?.activeStudents}}</span>
+                  </div>
+                </div>
+                <!-- <div class="d-flex m-t-5 col-12 col-sm-12">
+                  <div class="progress h-20 w-100 mb-0 mr-2">
+                    <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" [ngStyle]="{width:dashboard?.totalStudents +'%'}"></div>
+                  </div>
+                  <span class="label font-montserrat">{{dashboard?.totalStudents}}%</span>
+                </div>
+                <div class="m-t-15 col-12 col-sm-12">
+                  <h6>Total number of students recently joined</h6>
+                  <h4 class="m-0">{{dashboard?.recentStudents}}</h4>
+                </div> -->
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 mb-3 full-height">
+            <!-- START WIDGET D3 widget_graphTileFlat-->
+            <div class="card no-border">
+              <div class="card-body row no-gutter">
+                <div class="col-5 col-sm-5 col-md-5">
+                  <div class="card-title text-black hint-text dashboard-title">
+                    <h6 class="fw-500 all-caps">Total Mentors</h6>
+                    <h4>{{dashboard?.totalCoaches}}</h4>
+                  </div>
+                </div>
+                <div class="col-7 col-sm-7 col-md-7">
+                  <!-- <h3 class="m-0 p-b-5 text-primary"><i class="fa fa-users"></i>{{dashboard?.totalStudents}}</h3> -->
+                  <div class="dashboard-recently clearfix">
+                    <span class="pull-left text-info">Recently Joined</span>
+                    <span class="pull-right">{{dashboard?.recentCoaches}}</span>
+                  </div>
+                  <div class="dashboard-recently clearfix mt-3">
+                    <span class="pull-left text-success">Active</span>
+                    <span class="pull-right">{{dashboard?.activeCoaches}}</span>
+                  </div>
+                  <div class="dashboard-recently clearfix mt-3">
+                    <span class="pull-left text-danger">InActive</span>
+                    <span class="pull-right">{{dashboard?.totalCoaches - dashboard?.activeCoaches}}</span>
+                  </div>
+                </div>
+                <!-- <div class="d-flex m-t-5 col-12 col-sm-12">
+                  <div class="progress h-20 w-100 mb-0 mr-2">
+                    <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" [ngStyle]="{width:dashboard?.totalCoaches +'%'}"></div>
+                  </div>
+                  <span class="label font-montserrat">{{dashboard?.totalCoaches}}%</span>
+                </div>
+                <div class="m-t-15 col-12 col-sm-12">
+                  <h6>Total number of users recently joined</h6>
+                  <h4 class="m-0">{{dashboard?.recentCoaches}}</h4>
+                </div> -->
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 mb-3 full-height">
+            <!-- START WIDGET D3 widget_graphTileFlat-->
+            <div class="card no-border">
+              <div class="card-body row no-gutter">
+                <div class="col-5 col-sm-5 col-md-5">
+                  <div class="card-title text-black hint-text dashboard-title">
+                    <h6 class="fw-500 all-caps">Total Requests</h6>
+                    <h4>{{dashboard?.totalRequest}}</h4>
+                  </div>
+                </div>
+                <div class="col-7 col-sm-7 col-md-7">
+                  <!-- <h3 class="m-0 p-b-5 text-primary"><i class="fa fa-users"></i>{{dashboard?.totalStudents}}</h3> -->
+                  <div class="dashboard-recently clearfix">
+                    <span class="pull-left text-info">On Going</span>
+                    <span class="pull-right">{{dashboard?.onGoing}}</span>
+                  </div>
+                  <div class="dashboard-recently clearfix mt-3">
+                    <span class="pull-left text-success">Completed</span>
+                    <span class="pull-right">{{dashboard?.completed}}</span>
+                  </div>
+                  <div class="dashboard-recently clearfix mt-3">
+                    <span class="pull-left text-danger">Cancelled</span>
+                    <span class="pull-right">{{dashboard?.canceled}}</span>
+                  </div>
+                </div>
+                <!-- <div class="d-flex m-t-5 col-12 col-sm-12">
+                  <div class="progress h-20 w-100 mb-0 mr-2">
+                    <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" [ngStyle]="{width:dashboard?.totalBookings +'%'}"></div>
+                  </div>
+                  <span class="label font-montserrat">{{dashboard?.totalBookings}}%</span>
+                </div>
+                <div class="m-t-15 col-12 col-sm-12">
+                  <h6>Total number of coaches recently joined</h6>
+                  <h4 class="m-0">{{dashboard?.recentBookings}}</h4>
+                </div> -->
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 mb-3 full-height">
+            <!-- START WIDGET D3 widget_graphTileFlat-->
+            <div class="card no-border">
+              <div class="card-body row no-gutter">
+                <div class="col-12 col-sm-12 col-md-12">
+                  <div class="card-title text-black hint-text dashboard-title">
+                    <h6 class="fw-500 all-caps">Total Revenue</h6>
+                    <h4>{{dashboard?.totalRevenues}}</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 mb-3 full-height">
+            <!-- START WIDGET D3 widget_graphTileFlat-->
+            <div class="card no-border">
+              <div class="card-body row no-gutter">
+                <div class="col-12 col-sm-12 col-md-12">
+                  <div class="card-title text-black hint-text dashboard-title">
+                    <h6 class="fw-500 all-caps">Total Rating</h6>
+                    <h4>{{dashboard?.totalRatings}}</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="col-12 col-sm-6 col-md-4 mb-3 full-height">
+            <div class="card no-border">
+              <div class="card-body row no-gutter">
+                <div class="col-12 col-sm-12 col-md-12">
+                  <div class="card-title text-black hint-text dashboard-title">
+                    <h6 class="fw-500 all-caps">Total Revenue</h6>
+                    <h4>156</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div> -->
+        </div>
+        <div class="row">
+          <div class="col-12 col-sm-12 col-md-12 m-b-10 full-height">
+            <div class="card no-border">
+              <div class="card-header bg-primary">
+                <h6 class="text-white m-0">
+                  <i class="fa fa-btc mr-2"></i> Revenue
+                </h6>
+              </div>
+              <div class="card-body">
+                <canvas baseChart 
+                  [datasets]="lineChartData"
+                  [labels]="lineChartLabels"
+                  [plugins]="lineChartPlugins"
+                  [legend]="lineChartLegend"
+                  [chartType]="lineChartType">
+                </canvas>
+                <div class="row no-gutter">
+                  <div class="col-sm-6">
+                    <label>Overall :</label>
+                    <span class="d-block">70.68% <i class="fa fa-caret-up text-success"></i></span>
+                  </div>
+                  <div class="col-sm-6">
+                    <label>Yearly :</label>
+                    <span class="d-block">70.68% <i class="fa fa-caret-up text-success"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- END CONTAINER FLUID -->
+    </div>
+    <app-footer></app-footer>
+  </div>
+</div>

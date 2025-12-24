@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nouga Admin</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.png" />
+  <!-- <link href="assets/css/pace-theme-flash.css" rel="stylesheet" type="text/css" /> -->
+  <link href="assets/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+  <link href="assets/css/font-awesome.css" rel="stylesheet" type="text/css" />
+  <link href="assets/css/jquery.scrollbar.css" rel="stylesheet" type="text/css" media="screen" />
+  <link href="assets/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css" />
+  <link href="assets/css/iEdit.css" rel="stylesheet" type="text/css" />
+  <!-- <link href="assets/css/pages-icons.css" rel="stylesheet" type="text/css"> -->
+  <link href="assets/css/pages.css" rel="stylesheet" type="text/css" />
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="fixed-header dashboard">
+  <app-root></app-root>
+  <!-- BEGIN VENDOR JS -->
+<script src="assets/js/jquery-3.2.1.min.js"></script>
+<script src="assets/js/jquery-ui.min.js"></script>
+<script src="assets/js/popper.min.js"></script>
+<script src="assets/js/bootstrap.min.js"></script>
+<script src="assets/js/jquery.scrollbar.min.js"></script>
+<script src="assets/js/bootstrap-datepicker.js"></script>
+<script src="assets/js/jquery.dataTables.min.js"></script>
+<script src="assets/js/iEdit.js"></script>
+<script src="//cdn.ckeditor.com/4.9.2/standard/ckeditor.js"></script>
+
+
+<!-- <script src="assets/js/pages.js"></script> -->
+<!-- <script src="assets/js/Chart.min.js"></script> -->
+<!-- <script src="assets/js/scripts.js"></script> -->
+<!-- END PAGE LEVEL JS -->
+<script>
+    // $(document).on("change",".fileInput",function(e2) {
+    //   var img1 = e2.target.files[0];
+    //   if(!iEdit.open(img1, true, function(res1){
+    //     $(e2.target).closest('.profile-img').find(".result").attr("src", res1);  
+    //   })){
+    //     alert("Whoops! That is not an image!");
+    //   }
+    // });
+    $(document).ready(function(){
+      $("#add-img").click(function(){
+        $(".image-list").append('<li class="file"><div class="file-link logoImg gal-box"><img class="gal-result" src="assets/img/img-dummy-product.jpg" /><input type="file" name="product_img" class="gal-file" style="width: 91px; margin: 0 auto;"></div><div class="file-delete-btn delete" title="Delete" type="button"><img src="assets/img/cross.png" alt="" class="img-responsive" width="23px"/></div></li>');
+
+        $(".delete").on('click',function(){
+          $(this).parent('.file').remove();
+        });
+      });
+    });
+    $(document).ready(function(){
+      $(document).on("change",".gal-file",function(e2) {
+        var img1 = e2.target.files[0];
+        if(!iEdit.open(img1, true, function(res1){
+          console.log(res1)
+          $(e2.target).closest('div').find(".gal-result").attr("src", res1);  
+        })){
+          alert("Whoops! That is not an image!");
+        }
+      });
+    });
+</script>
+</body>
+</html>

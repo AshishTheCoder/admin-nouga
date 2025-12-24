@@ -1,0 +1,90 @@
+      
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+  <!-- START PAGE CONTENT WRAPPER -->
+  <div class="page-content-wrapper ">
+      <div class="content sm-gutter">
+        <div class="container-fluid padding-25 sm-padding-10">
+          <div class="row">
+            <div class="col-lg-6 col-xl-5 m-b-10 hidden-xlg mx-auto">
+              <div class="widget-11-2 card no-border card-condensed no-margin widget-loader-circle d-flex flex-column">
+                <div class="p-l-25 p-r-25 p-t-20 p-b-20">
+                  <form (ngSubmit)="f.form.valid && updateProfile()" #f="ngForm" class="form mt-2 mb-2">
+                    <div class="w-100">
+                      <h5 class="text-success pull-left">Edit Profile</h5>
+                      <label class="profile-img pull-right">
+                          <img class="result" src="{{ model.profileImage && model.profileImage!='N/A'? model.profileImage :'assets/img/bc.jpg'}}">
+                          <input type="file" class="fileInput">
+                          <span class="fa fa-pencil"></span>
+                      </label>
+                    </div>
+                    <div class="form-group form-group-default">
+                        <label>Email Id</label>
+                        <div class="controls">
+                            <input type="email" name="email" placeholder="" class="form-control" [(ngModel)]="model.email" #email="ngModel" [ngClass]="{ 'is-invalid': f.submitted && email.invalid }" required />
+                            <div *ngIf="f.submitted && email.invalid" class="invalid-feedback">
+                                <div *ngIf="email.errors.required">Email is required</div>
+                            </div>                
+                          </div>
+                    </div>
+                    <div class="form-group form-group-default">
+                      <label>Phone</label>
+                        <div class="controls">
+                            <input type="text" name="phone" placeholder="" class="form-control"  [(ngModel)]="model.phone_number" #phone_number="ngModel" [ngClass]="{ 'is-invalid': f.submitted && phone_number.invalid }" required />
+                            <div *ngIf="f.submitted && phone_number.invalid" class="invalid-feedback">
+                                <div *ngIf="phone_number.errors.required">Phone is required</div>
+                            </div>                
+                          </div>
+                    </div>
+                    <div class="form-group form-group-default">
+                      <label>Address</label>
+                      <div class="controls">
+                        <input type="text" name="location" placeholder="" class="form-control"  [(ngModel)]="model.location" #location="ngModel" [ngClass]="{ 'is-invalid': f.submitted && location.invalid }" required />
+                        <div *ngIf="f.submitted && location.invalid" class="invalid-feedback">
+                            <div *ngIf="location.errors.required">Location is required</div>
+                        </div>                
+                      </div>
+                    </div>
+                    <div class="form-group form-group-default">
+                      <label>About Me</label>
+                      <div class="controls">
+                        <textarea type="text" class="form-control" name="about" placeholder="" rows="3" [(ngModel)]="model.about" #about="ngModel" [ngClass]="{ 'is-invalid': f.submitted && about.invalid }" required >
+                        </textarea>
+                        <div *ngIf="f.submitted && about.invalid" class="invalid-feedback">
+                          <div *ngIf="about.errors.required">About is required</div>
+                      </div>
+                      </div>
+                    </div>
+                    <!-- <div class="form-group form-group-default">
+                      <label>Address</label>
+                      <div class="controls">
+                        <input type="text" name="address" placeholder="" class="form-control"  [(ngModel)]="model.title" #title="ngModel" [ngClass]="{ 'is-invalid': f.submitted && title.invalid }" required />
+                        <div *ngIf="f.submitted && title.invalid" class="invalid-feedback">
+                            <div *ngIf="title.errors.required">English title is required</div>
+                        </div>                
+                      </div>
+                    </div> -->
+                    <div class="form-group">
+                         <button class="btn btn-primary btn-cons m-t-10" type="submit" >Submit</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <app-footer></app-footer>
+  </div> 
+</div>   
+<div class="modal fade" id="success-modal" role="dialog">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <p>Profile Updated</p>      
+        <button type="button" class="btn btn-default fs-20 mt-2 text-success" data-dismiss="modal"><i class="fa fa-check-square-o"></i></button>
+      </div>
+    </div>    
+  </div>
+</div>

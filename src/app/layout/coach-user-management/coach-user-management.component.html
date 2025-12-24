@@ -1,0 +1,802 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+    <div id="categoryPage"></div>
+    <!-- START PAGE CONTENT WRAPPER -->
+    <div class="page-content-wrapper ">
+        <!-- START PAGE CONTENT -->
+        <div class="content">
+            <div class="container-fluid padding-25 sm-padding-10">
+                <!-- START ROW -->
+                <div class="row">
+                    <div class="col-md-12 col-lg-12">
+                        <div class="card-body">
+                            <div class="page-title">
+                                <h4>Coach/User Management</h4>
+                            </div>
+                            <div class="page-background">
+                                <!-- <ul class="nav history text-center" role="tablist">
+                  <li><a data-target="#all" (click)="getUserList(1)" data-toggle="tab" class="active">All</a></li>
+                  <li><a data-target="#all" (click)="getUserList(0)" data-toggle="tab">Requested</a></li>
+                </ul> -->
+                                <div class="tab-content mt-4">
+                                    <div id="all" class="tab-pane active">
+                                        <form class="date-block" [formGroup]="filterForm">
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <div class="search-container">
+                                                        <mat-form-field>
+                                                            <mat-label>Filter</mat-label>
+                                                            <input matInput (keyup)="applyFilter($event)" placeholder="search here...">
+                                                        </mat-form-field>
+                                                        <!-- <i class="fa fa-search"></i> -->
+                                                        <!-- <form action="/action_page.php">
+                            <input type="text" placeholder="Search.." name="search">
+                            <button type="submit"></button>
+                          </form> -->
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <div class="d-flex">
+                                                        <div class="form-group">
+                                                            <mat-form-field>
+                                                                <input matInput [matDatepicker]="fromDate" placeholder="From Date" formControlName="fromDate" (keyup)="changeValue($event)" [max]="filterForm.value.toDate">
+                                                                <mat-datepicker-toggle matSuffix [for]="fromDate"></mat-datepicker-toggle>
+                                                                <mat-datepicker #fromDate></mat-datepicker>
+                                                            </mat-form-field>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <mat-form-field>
+                                                                <input matInput [matDatepicker]="toDate" placeholder="To Date" formControlName="toDate" (keyup)="changeValue($event)" [min]="filterForm.value.fromDate">
+                                                                <mat-datepicker-toggle matSuffix [for]="toDate"></mat-datepicker-toggle>
+                                                                <mat-datepicker #toDate></mat-datepicker>
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="filter-btn">
+                                                        <button type="button" (click)="getDateRange(filterForm.value)" class="btn btn-sm btn-primary chef-button"><i class="fa fa-filter"></i></button>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2" style="margin-top:30px;">
+                                                    <button type="button" data-target="#coachModal" data-toggle="modal" class="btn btn-sm btn-success chef-button">Add Coach</button>
+                                                </div>
+                                                <!-- <div class="col-md-2">
+                                                    <div class="filter-btn">
+                                                        <button type="button" routerLink="/sign-up" class="btn btn-sm btn-success chef-button">Add Coach</button>
+                                                        <a style="text-decoration: underline;color: #4389a0;font-weight: 700;font-size: 16px;">Sign Up</a>
+                                                    </div>
+                                                </div> -->
+
+                                            </div>
+                                        </form>
+                                        <!-- <div class="row">
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>Start Date</label>
+                      <input type="text" class="form-control" autocomplete="off" id="start_date">
+                      <div class="calender-icon">
+                        <i class="fa fa-calendar fs-18"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>End Date</label>
+                      <input type="text" class="form-control" autocomplete="off" id="start_date1">
+                      <div class="calender-icon">
+                        <i class="fa fa-calendar fs-18"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label>Sort</label>
+                      <select class="form-control" required="" id="status" name="status">
+                        <option value="1">Daily</option>
+                        <option value="0">Weekend</option>
+                        <option>Montly</option>
+                    </select>
+                    </div>
+                  </div>
+                    <div class="col-md-4" >
+                        <div class="search-container text-right">
+                          <mat-form-field>
+                            <mat-label>Filter</mat-label>
+                            <input matInput (keyup)="applyFilter($event)" placeholder="search here...">
+                          </mat-form-field>
+                          </div>
+                    </div>
+                </div> -->
+                                        <div class="table-responsive mt-4">
+                                            <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 table-striped table-bordered w-100">
+
+                                                <!-- Position Column -->
+                                                <ng-container matColumnDef="sno">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="serial-wd"> S.No. </th>
+                                                    <td mat-cell *matCellDef="let element;let i = index"> {{i +1}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="jdate">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Registration Date</th>
+                                                    <td mat-cell *matCellDef="let element"> {{element?.createdAt | date:'dd-MM-yyyy'}} </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="name">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header> User Name </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element?.name}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="email">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Email Id</th>
+                                                    <td mat-cell *matCellDef="let element"> {{element?.email}} </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="number">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Contact Number</th>
+                                                    <td mat-cell *matCellDef="let element"> {{element?.mobile_number}} </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="status">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Approval Status</th>
+                                                    <td mat-cell *matCellDef="let element">
+                                                        {{element?.isApproved == 1 ? 'Approved' : element?.isApproved == 2 ? 'Rejected' : 'Pending'}}
+                                                    </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="action">
+                                                    <th mat-header-cell *matHeaderCellDef class="wpx-165" mat-sort-header> Action </th>
+                                                    <td mat-cell *matCellDef="let element">
+                                                        <ng-container *ngIf='coachKey == 1' class="d-flex">
+                                                            <!-- <a  (click)="viewUser(element,2)" class="btn btn-sm btn-primary"><i class="fa fa-eye fs-13"></i></a> -->
+                                                            <button (click)="viewUser(element,2)" [disabled]='element?.isApproved == 2' class="btn btn-sm btn-primary"><i class="fa fa-eye fs-13"></i></button>
+                                                            <button *ngIf='!element?.is_blocked' data-toggle="modal" (click)="viewUser(element,1)" data-target="#block-modal" class="btn btn-sm btn-warning"><i class="fa fa-lock"></i></button>
+                                                            <button *ngIf='element?.is_blocked' data-toggle="modal" (click)="viewUser(element,0)" data-target="#unblock-modal" class="btn btn-sm btn-success"><i class="fa fa-unlock-alt"></i></button>
+                                                            <button data-toggle="modal" (click)="viewUser(element,-1)" data-target="#delete-modal" class="btn btn-sm btn-danger"><i class="fa fa-trash fs-13"></i></button>
+                                                        </ng-container>
+                                                        <ng-container *ngIf='coachKey == 0' class="d-flex">
+                                                            <button data-toggle="modal" data-target="#Requestedview" (click)="viewUser(element,-1)" class="btn btn-sm btn-primary"><i class="fa fa-eye fs-13"></i></button>
+                                                        </ng-container>
+                                                    </td>
+                                                </ng-container>
+
+                                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                                            </table>
+
+
+                                        </div>
+                                        <!-- <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator> -->
+                                    </div>
+                                    <div id="requested" class="tab-pane fade">
+                                        <form class="date-block" [formGroup]="filterForm">
+                                            <div class="row">
+                                                <div class="col-md-3">
+                                                    <div class="search-container">
+                                                        <mat-form-field>
+                                                            <mat-label>Filter</mat-label>
+                                                            <input matInput (keyup)="applyFilter1($event)" placeholder="search here...">
+                                                        </mat-form-field>
+                                                        <!-- <i class="fa fa-search"></i> -->
+                                                        <!-- <form action="/action_page.php">
+                          <input type="text" placeholder="Search.." name="search">
+                          <button type="submit"></button>
+                        </form> -->
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <div class="d-flex">
+                                                        <div class="form-group">
+                                                            <mat-form-field>
+                                                                <input matInput [matDatepicker]="fromDate1" placeholder="From Date" formControlName="fromDate" (keyup)="changeValue($event)">
+                                                                <mat-datepicker-toggle matSuffix [for]="fromDate1"></mat-datepicker-toggle>
+                                                                <mat-datepicker #fromDate></mat-datepicker>
+                                                            </mat-form-field>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <mat-form-field>
+                                                                <input matInput [matDatepicker]="toDate1" placeholder="To Date" formControlName="toDate" (keyup)="changeValue($event)">
+                                                                <mat-datepicker-toggle matSuffix [for]="toDate1"></mat-datepicker-toggle>
+                                                                <mat-datepicker #toDate></mat-datepicker>
+                                                            </mat-form-field>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="filter-btn">
+                                                        <button type="button" (click)="getDateRange1(filterForm.value)" class="btn btn-sm btn-primary chef-button"><i class="fa fa-filter"></i></button>
+                                                        <!-- <div class="form-group">
+                            <label class="text-black font-weight-600">From</label>
+                            <input type="text" class="form-control mr-2" autocomplete="off" id="start_date">
+                        </div>
+                        <div class="form-group">
+                            <label class="text-black font-weight-600"> &nbsp; To</label>
+                            <input type="text" class="form-control ml-2" autocomplete="off" id="start_date1">
+                        </div> -->
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </form>
+                                        <!-- <div class="row">
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>Start Date</label>
+                      <input type="text" class="form-control" autocomplete="off" id="start_date">
+                      <div class="calender-icon">
+                        <i class="fa fa-calendar fs-18"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>End Date</label>
+                      <input type="text" class="form-control" autocomplete="off" id="start_date1">
+                      <div class="calender-icon">
+                        <i class="fa fa-calendar fs-18"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label>Sort</label>
+                      <select class="form-control" required="" id="status" name="status">
+                        <option value="1">Daily</option>
+                        <option value="0">Weekend</option>
+                        <option>Montly</option>
+                    </select>
+                    </div>
+                  </div>
+                    <div class="col-md-4" >
+                        <div class="search-container text-right">
+                          <mat-form-field>
+                            <mat-label>Filter</mat-label>
+                            <input matInput (keyup)="applyFilter($event)" placeholder="search here...">
+                          </mat-form-field>
+                          </div>
+                    </div>
+                </div> -->
+                                        <div class="table-responsive mt-4">
+                                            <table mat-table [dataSource]="dataSource1" matSort class="mat-elevation-z8 table-striped table-bordered w-100">
+
+                                                <!-- Position Column -->
+                                                <ng-container matColumnDef="sno">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="serial-wd"> S.No. </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.sno}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="jdate">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Joining Date</th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.createdAt | date:'dd-MM-yyyy'}} </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="name">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header> User Name </th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                                                </ng-container>
+
+                                                <ng-container matColumnDef="email">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Email Id</th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="number">
+                                                    <th mat-header-cell *matHeaderCellDef mat-sort-header> Contact Number</th>
+                                                    <td mat-cell *matCellDef="let element"> {{element.number}} </td>
+                                                </ng-container>
+                                                <ng-container matColumnDef="action">
+                                                    <th mat-header-cell *matHeaderCellDef class="wpx-165" mat-sort-header> Action </th>
+                                                    <td mat-cell *matCellDef>
+                                                        <ng-container class="d-flex">
+                                                            <button data-toggle="modal" data-target="#Requestedview" class="btn btn-sm btn-primary"><i class="fa fa-eye fs-13"></i></button>
+                                                        </ng-container>
+                                                    </td>
+                                                </ng-container>
+
+                                                <tr mat-header-row *matHeaderRowDef="displayedColumns1"></tr>
+                                                <tr mat-row *matRowDef="let row; columns: displayedColumns1;"></tr>
+                                            </table>
+
+
+                                        </div>
+                                        <!-- <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator> -->
+
+                                    </div>
+                                    <mat-paginator #paginator [length]="length" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <app-footer></app-footer>
+    </div>
+</div>
+<!-- delete block -->
+<div id="approve" class="modal fade">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+                <h6>Are you sure want to approve this coach?</h6>
+                <hr>
+                <button type="button" class="btn btn-sm btn-success mr-1" (click)="approveUser(1)">Approve</button>
+                <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- delete block -->
+<div id="delete-modal" class="modal fade">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+                <h6>Are you sure want to delete this coach?</h6>
+                <hr>
+                <button type="button" class="btn btn-sm btn-success mr-1" (click)="deleteUser()">Delete</button>
+                <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- delete success block -->
+<div id="delete-sccess-modal" class="modal fade">
+    <div class="modal-dialog modal-sm" data-dismiss="modal">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+                <h6>User "John deo" delete successfully.</h6>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- The Modal -->
+<div class="modal fade" id="view">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header bg-primary">
+                <h4 class="modal-title">User Management View</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="user-view-content">
+                    <h5><strong>Payment Details</strong></h5>
+                    <div class="view-innercontent mt-2">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label><strong>Amount</strong> : <span>Rs 34</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>Payment Number</strong> : <span>324</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>UIC</strong> : <span>1234</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>Item Purchased</strong> : <span>Hourly session(Life)</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>Total Purchased</strong> : <span>3</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>Payment Method</strong> : <span>Payment Buy</span></label>
+                            </div>
+                        </div>
+                    </div>
+                    <h5><strong>Person Details</strong></h5>
+                    <div class="view-innercontent mt-2">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label><strong>Booked on</strong> : <span>12 Aug 2019</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>Type</strong> : <span>Hourly</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>Query Asked</strong> : <span>NIL</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>Requested Status</strong> : <span>Pending</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>Booking Status</strong> : <span>Pending</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>Mentor Name</strong> : <span>Mr. Charlie</span></label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label><strong>Mobile Number</strong> : <span>+9898767875</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- The Modal -->
+<div class="modal fade" id="Requestedview">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header bg-primary">
+                <h4 class="modal-title">Coach/User Management View</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="user-view-content">
+                    <h5><strong>Documents</strong></h5>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <div class="img-modal">
+                                <img src="{{(userData?.profileImage != 'N/A')?userData?.profileImage:'assets/img/pages_hero.jpg'}}" width="80px">
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="img-modal">
+                                <img src="{{(userData?.coverImage != 'N/A')?userData?.coverImage:'assets/img/pages_hero.jpg'}}" width="80px">
+
+                                <!-- <img src="assets/img/pages_hero.jpg" width="80px"> -->
+                            </div>
+                        </div>
+                        <div *ngIf="userData?.id_one != 'N/A'" class="col-sm-3">
+                            <div class="img-modal">
+                                <img src="{{(userData?.id_one != 'N/A')?userData?.id_one:'assets/img/pages_hero.jpg'}}" width="80px">
+                            </div>
+                        </div>
+                        <div *ngIf="userData?.id_two != 'N/A'" class="col-sm-3">
+                            <div class="img-modal">
+                                <img src="{{(userData?.id_two != 'N/A')?userData?.id_two:'assets/img/pages_hero.jpg'}}" width="80px">
+                            </div>
+                        </div>
+                        <div *ngIf="userData?.id_three != 'N/A'" class="col-sm-3">
+                            <div class="img-modal">
+                                <img src="{{(userData?.id_three != 'N/A')?userData?.id_three:'assets/img/pages_hero.jpg'}}" width="80px">
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="aprove-btn m-t-20 text-center">
+                    <button type="button" class="btn btn-sm btn-primary mr-1" (click)="approveUser(1)">Approve</button>
+                    <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal" data-toggle="modal" data-target="#Rejected">Rejected</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="Rejected" class="modal fade">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-body">
+                <h6><strong>Reason for Rejecting</strong></h6>
+                <textarea class="form-control" rows="5" id="comment"></textarea>
+                <div class="aprove-btn m-t-20 text-center">
+                    <button type="button" class="btn btn-sm btn-primary mr-1" (click)='approveUser(2)' data-dismiss="modal">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- delete block -->
+<div id="block-modal" class="modal fade">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <i class="text-danger fs-30 fa fa-lock"></i>
+                <h6>Are you sure want to block this coach?</h6>
+                <hr>
+                <button type="button" class="btn btn-sm btn-success mr-1" (click)='toggleBolcking()'>Block</button>
+                <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="unblock-modal" class="modal fade">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <i class="text-danger fs-30 fa fa-unlock-alt"></i>
+                <h6>Are you sure want to unblock this coach?</h6>
+                <hr>
+                <button type="button" class="btn btn-sm btn-success mr-1" (click)='toggleBolcking()'>Unblock</button>
+                <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="delete-modal" class="modal fade">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+                <h6>Are you sure want to delete this coach?</h6>
+                <hr>
+                <button type="button" class="btn btn-sm btn-success mr-1" (click)="deleteUser()">Delete</button>
+                <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="coachModal" class="modal fade" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="login-wrapper ">
+                    <div class="" style="background-color: #fff;">
+                        <form name="form" (ngSubmit)="f.form.valid && onSubmit(f)" #f="ngForm" [mustMatch]="['password', 'confirmPassword']" novalidate>
+                            <div>
+                                <div class="clearfix text-center login-logo">
+                                    <img src="assets/img/slide_logo.png" style="max-width: 180px; margin-bottom: 20px;" />
+                                    <p>Coach Registeration</p>
+                                </div>
+                                <div class="form-group">
+                                    <label>Enter Name</label>
+                                    <div class="controls">
+                                        <input type="text" name="text" class="form-control" placeholder="Enter Name Here" [(ngModel)]="model.name" #name="ngModel" [ngClass]="{ 'is-invalid': f.submitted && name.invalid }" required>
+                                        <div *ngIf="f.submitted && name.invalid" class="invalid-feedback">
+                                            <div *ngIf="name.errors.required">Name is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email ID</label>
+                                    <div class="controls">
+                                        <input type="text" class="form-control" name="email" placeholder="Enter Email Here" [(ngModel)]="model.email" #email="ngModel" [ngClass]="{ 'is-invalid': f.submitted && email.invalid }" required>
+                                        <div *ngIf="f.submitted && email.invalid" class="invalid-feedback">
+                                            <div *ngIf="email.errors.required">Email is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mobileNgx">
+                                    <label>Mobile Number</label>
+                                    <div class="controls">
+
+                                    <ngx-intl-tel-input
+                                [cssClass]="'custom'"
+                                [preferredCountries]="[CountryISO.UnitedStates, CountryISO.UnitedKingdom]"
+                                [enableAutoCountrySelect]="false"
+                                [enablePlaceholder]="true"
+                                [searchCountryFlag]="true"
+                                [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]"
+                                [selectFirstCountry]="false"
+                                [selectedCountryISO]="CountryISO.India"
+                                [maxLength]="15"
+                                [phoneValidation]="true"
+                                name="mobileNumber" 
+                                [(ngModel)]="model.mobileNumber" 
+                                #mobileNumber="ngModel" 
+                                [ngClass]="{ 'is-invalid': f.submitted && mobileNumber.invalid }" required 
+
+                              ></ngx-intl-tel-input>
+                              </div>
+                                <div *ngIf="f.submitted && mobileNumber.invalid" class="invalid-feedback">
+                                    <div *ngIf="mobileNumber.errors.required">Mobile Number is required</div>
+                                </div>
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label>Add Course and Experience</label>
+                                </div>
+                                <div class="mall-addon">
+                                    <div id="dohere">
+                                        <div class="form-group">
+                                            <div class="d-flex align-items-center" *ngFor="let element of courseArr;let i = index">
+                                                <select class="form-control mr-2" name="course" [(ngModel)]="courseArr[i].course">
+                                                    <option value="" [selected]="courseArr[i].course == ''">Select Course</option>
+                                                <option *ngFor="let course of courseList" value="{{course?._id}}">{{course?.title}}</option>
+                                                </select>
+                                                <select class="form-control ml-2" name="experience" [(ngModel)]="courseArr[i].experience">
+                                                <option value="" [selected]="courseArr[i].experience == ''">Select Experience</option>
+                                                <option *ngFor="let kk of expList" value="{{kk}}">{{kk}}</option>
+                                                </select>
+                                                <button *ngIf="i == 0" class="btn plus-btn add-more ml-2 mt-2s-plus" type="button" (click)=addMore(i)><i class="fa fa-plus"></i></button>
+                                                <button *ngIf="i != 0" class="btn plus-btn add-more ml-2 mt-2s-plus removeme" (click)="removeOne(i)" type="button"><i class="fa fa-minus"></i></button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <!-- <div class="form-group">
+                                    <label>Add Course and Experience</label>
+                                    <div class="">
+                                        <div class="d-flex align-items-center">
+                                            <select class="form-control mr-2">
+                                                <option>1</option>
+                                            </select>
+                                            <select class="form-control ml-2">
+                                                <option>1</option>
+                                            </select>
+                                            <span class="s-plus">+</span>
+                                        </div>
+                                    </div>
+                                </div> -->
+                                <div class="form-group">
+                                    <label>Change Currency</label>
+                                    <div class="">
+                                        <label class="checkbox">
+                                    <input type="radio" name="currency" class="currency" value="AED" [(ngModel)]="model.currency" #currency="ngModel" [ngClass]="{ 'is-invalid': f.submitted && currency.invalid }" required />
+                                    
+                                    <span class="label-check"></span><span class="ml-2">A.E.D</span>
+                                </label>
+                                        <label class="checkbox">
+                                    <input type="radio" name="currency" class="currency" checked="checked" value="USD" [(ngModel)]="model.currency" #currency="ngModel" [ngClass]="{ 'is-invalid': f.submitted && currency.invalid }" required/>
+                                    <span class="label-check"></span><span class="ml-2">U.S.D</span>
+                                </label>
+                                        <div *ngIf="f.submitted && currency.invalid" class="invalid-feedback">
+                                            <div *ngIf="currency.errors.required">Currency is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group mb-0">
+                                    <h5 class="mb-2">Type of Charges</h5>
+                                </div>
+                                <div class="form-group">
+                                    <label>For Question($)</label>
+                                    <input type="text" name="question_charge" class="form-control" [(ngModel)]="model.question_charge" #question_charge="ngModel" [ngClass]="{ 'is-invalid': f.submitted && question_charge.invalid }" required>
+                                    <div *ngIf="f.submitted && question_charge.invalid" class="invalid-feedback">
+                                        <div *ngIf="question_charge.errors.required">Question Charge is required</div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>For Session($)</label>
+                                    <input type="text" name="session_charge" class="form-control" [(ngModel)]="model.session_charge" #session_charge="ngModel" [ngClass]="{ 'is-invalid': f.submitted && session_charge.invalid }" required />
+                                    <div *ngIf="f.submitted && session_charge.invalid" class="invalid-feedback">
+                                        <div *ngIf="session_charge.errors.required">Session Charge is required</div>
+                                    </div>
+                                </div>
+                                <div class="form-group img-box course-singleimg sign-up-img">
+                                    <label>Upload ID or Certification Proof </label>
+                                    <div class="d-flex align-items-center">
+                                        <div class="img-box mr-5">
+                                            <div class="img">
+                                                <img id="blah" src="assets/img/2x.jpg" class="imagefile" alt="your image" />
+                                            </div>
+                                            <label class="fileInput">
+                                                <img src="assets/img/camera.png" alt="icon" />
+                                                <input type="file" class="imgCoach" (change)="singleFiles($event,1)"/>
+                                            </label>
+                                        </div>
+                                        <div class="img-box mr-5">
+                                            <div class="img">
+                                                <img id="blah" src="assets/img/2x.jpg" class="imagefile" alt="your image" />
+                                            </div>
+                                            <label class="fileInput">
+                                                <img src="assets/img/camera.png" alt="icon" />
+                                                <input type="file" class="imgCoach" (change)="singleFiles($event,2)"/>
+                                            </label>
+                                        </div>
+                                        <div class="img-box">
+                                            <div class="img">
+                                                <img id="blah" src="assets/img/2x.jpg" class="imagefile" alt="your image" />
+                                            </div>
+                                            <label class="fileInput">
+                                                <img src="assets/img/camera.png" alt="icon" />
+                                                <input type="file" class="imgCoach" (change)="singleFiles($event,3)"/>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div class="form-group">
+                                    <label>Upload ID or Certification Proof</label>
+                                    <div class="mark-inv-img">
+                                        <div class="add-here">
+                                            <label for="multiImageSelet" class="w-100">
+                                        <a class="add-more"><span><i class="fa fa-plus" aria-hidden="true"></i>
+                                        </span> Add More</a>
+                                    </label>
+                                            <input type="file" name="pictures" (change)="multiFile($event)" id="multiImageSelet" multiple class="form-control d-none hide-me">
+                                        </div>
+                                        <ul class="pictures image margin-top-30">
+                                        </ul>
+                                    </div>
+                                </div> -->
+                                <div class="form-group">
+                                    <label>Country</label>
+                                    <ng-multiselect-dropdown
+                                    [placeholder]="'Select Country'"
+                                    [settings]="dropdownSettings"
+                                    [data]="dropdownList"
+                                    name= "country"
+                                    (onSelect)="onItemSelect($event)"
+                                    (onSelectAll)="onSelectAll($event)"
+                                    [(ngModel)]="model.country_name" 
+                                    #country_name="ngModel" 
+                                    [ngClass]="{ 'is-invalid': f.submitted && country_name.invalid }" 
+                                    required
+                                  >
+                                  </ng-multiselect-dropdown>
+                                  <div *ngIf="f.submitted && country_name.invalid" class="invalid-feedback">
+                                    <div *ngIf="country_name.errors.required">Country is required</div>
+                                </div>
+
+                                </div>
+                                <div class="form-group">
+                                    <label>Select Language</label>
+                                    <ng-multiselect-dropdown
+                                    [placeholder]="'Select Language'"
+                                    [settings]="dropdownSettings"
+                                    [data]="dropdownList1"
+                                    name= "language"
+                                    (onSelect)="onItemSelect($event)"
+                                    (onSelectAll)="onSelectAll($event)"
+                                    [(ngModel)]="model.language" 
+                                    #language="ngModel" 
+                                    [ngClass]="{ 'is-invalid': f.submitted && language.invalid }" 
+                                    required
+                                  >
+                                  </ng-multiselect-dropdown>
+                                    <div *ngIf="f.submitted && language.invalid" class="invalid-feedback">
+                                        <div *ngIf="language.errors.required">Language is required</div>
+                                    </div>
+                                </div>
+                                <div class="form-group img-box course-singleimg sign-up-img">
+                                    <label>Upload the Profile Photo</label>
+                                    <div class="img-box">
+                                        <div class="img">
+                                            <img id="blah" src="assets/img/2x.jpg" class="imagefile" alt="your image" />
+                                        </div>
+                                        <label class="fileInput">
+                                    <img src="assets/img/camera.png" alt="icon" />
+                                  <input type="file" class="imgCoach" (change)="singleFiles($event,-1)"/>
+                                </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Password</label>
+                                    <div class="controls">
+                                        <input type="password" class="form-control" name="password" placeholder="Enter Password" [(ngModel)]="model.password" #password="ngModel" [ngClass]="{ 'is-invalid': f.submitted && password.invalid }" required minlength="6" />
+                                        <div class="login-eyeicon">
+                                            <span toggle="#password-field" (click)="showPass('.pass')" class="fa fa-fw fa-eye-slash field-icon password toggle-password">
+                                            </span>
+                                        </div>
+                                        <div *ngIf="f.submitted && password.invalid" class="invalid-feedback">
+                                            <div *ngIf="password.errors.required">Password is required</div>
+                                            <div *ngIf="password.errors.minlength">Password must be at least 6 characters</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirm Password</label>
+                                    <div class="controls">
+                                        <input type="password" class="form-control" name="confirmPassword" placeholder="Enter Confirm Password" [(ngModel)]="model.confirmPassword" #confirmPassword="ngModel" [ngClass]="{ 'is-invalid': f.submitted && confirmPassword.invalid }" required>
+                                        <div class="login-eyeicon">
+                                            <span toggle="#password-field" (click)="showPass('.pass')" class="fa fa-fw fa-eye-slash field-icon password toggle-password">
+                                            </span>
+                                        </div>
+                                        <div *ngIf="f.submitted && confirmPassword.invalid" class="invalid-feedback">
+                                            <div *ngIf="confirmPassword.errors.required">Confirm Password is required</div>
+                                            <div *ngIf="confirmPassword.errors.mustMatch">Passwords must match</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group sm-p-l-10">
+                                    <div class="checkbox pull-left">
+                                        <input type="checkbox" id="checkbox1" name="acceptTerms" [(ngModel)]="model.acceptTerms" #acceptTerms="ngModel" [ngClass]="{ 'is-invalid': f.submitted && acceptTerms.invalid }" required>
+                                        <label for="checkbox1">By clicking on it I'm agree to the NOUGA app <a href="javascript:void(0)">"Terms and Condition</a></label>
+                                        <div *ngIf="f.submitted && acceptTerms.invalid" class="invalid-feedback">Accept Ts & Cs is required</div>
+
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <button class="btn btn-primary " type="submit">Register</button>
+                                    <button class="btn btn-secondary"  data-dismiss="modal" (click)="resetData(f)" type="reset">Cancel</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

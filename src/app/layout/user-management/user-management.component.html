@@ -1,0 +1,303 @@
+<app-header></app-header>
+<!-- START PAGE-CONTAINER -->
+<div class="page-container ">
+  <div id="categoryPage"></div>  
+  <!-- START PAGE CONTENT WRAPPER -->
+  <div class="page-content-wrapper ">
+    <!-- START PAGE CONTENT -->
+    <div class="content">
+      <div class="container-fluid padding-25 sm-padding-10">
+        <!-- START ROW -->
+        <div class="row">
+          <div class="col-md-12 col-lg-12">
+            <div class="card-body">
+              <div class="page-title">
+                <h4>User Management</h4>
+              </div>
+              <div class="page-background">
+                <form class="date-block" [formGroup]="filterForm">
+                  <div class="row">
+                    <div class="col-md-3" >
+                      <div class="search-container">
+                        <mat-form-field>
+                          <mat-label>Filter</mat-label>
+                          <input matInput (keyup)="applyFilter($event)" placeholder="search here...">
+                        </mat-form-field>
+                        <!-- <i class="fa fa-search"></i> -->
+                        <!-- <form action="/action_page.php">
+                          <input type="text" placeholder="Search.." name="search">
+                          <button type="submit"></button>
+                        </form> -->
+                      </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="d-flex">
+                          <div class="form-group">
+                            <mat-form-field>
+                              <input matInput 
+                                [matDatepicker]="fromDate" 
+                                placeholder="From Date" 
+                                formControlName="fromDate"
+                                (keyup) = "changeValue($event)"
+                                >
+                              <mat-datepicker-toggle matSuffix [for]="fromDate"></mat-datepicker-toggle>
+                              <mat-datepicker #fromDate></mat-datepicker>
+                            </mat-form-field>
+                          </div>
+                            <div class="form-group">
+                            <mat-form-field>
+                              <input matInput 
+                                [matDatepicker]="toDate" 
+                                placeholder="To Date" 
+                                formControlName="toDate"
+                                (keyup) = "changeValue($event)"
+                                >
+                              <mat-datepicker-toggle matSuffix [for]="toDate"></mat-datepicker-toggle>
+                              <mat-datepicker #toDate></mat-datepicker>
+                            </mat-form-field>
+                          </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                      <div class="filter-btn">
+                      <button type="button" (click)="getDateRange(filterForm.value)" class="btn btn-sm btn-primary chef-button"><i class="fa fa-filter"></i></button>
+                      <!-- <div class="form-group">
+                            <label class="text-black font-weight-600">From</label>
+                            <input type="text" class="form-control mr-2" autocomplete="off" id="start_date">
+                        </div>
+                        <div class="form-group">
+                            <label class="text-black font-weight-600"> &nbsp; To</label>
+                            <input type="text" class="form-control ml-2" autocomplete="off" id="start_date1">
+                        </div> -->
+                    </div>
+                  </div>
+
+                  </div>
+                </form>
+                <!-- <div class="row">
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>Start Date</label>
+                      <input type="text" class="form-control" autocomplete="off" id="start_date">
+                      <div class="calender-icon">
+                        <i class="fa fa-calendar fs-18"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label>End Date</label>
+                      <input type="text" class="form-control" autocomplete="off" id="start_date1">
+                      <div class="calender-icon">
+                        <i class="fa fa-calendar fs-18"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label>Sort</label>
+                      <select class="form-control" required="" id="status" name="status">
+                        <option value="1">Daily</option>
+                        <option value="0">Weekend</option>
+                        <option>Montly</option>
+                    </select>
+                    </div>
+                  </div>
+                    <div class="col-md-4" >
+                        <div class="search-container text-right">
+                          <mat-form-field>
+                            <mat-label>Filter</mat-label>
+                            <input matInput (keyup)="applyFilter($event)" placeholder="search here...">
+                          </mat-form-field>
+                          </div>
+                    </div>
+                </div> -->
+                <div class="table-responsive mt-4">
+                  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8 table-striped table-bordered w-100">
+                
+                    <!-- Position Column -->
+                    <ng-container matColumnDef="sno">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header class="serial-wd"> S.No. </th>
+                      <td mat-cell *matCellDef="let element;let i = index"> {{ i +1 }} </td>
+                    </ng-container>
+    
+                    <ng-container matColumnDef="jdate">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header> Joining Date</th>
+                      <td mat-cell *matCellDef="let element"> {{element.createdAt | date:'dd-MM-yyyy'}} </td>
+                    </ng-container>
+                    <ng-container matColumnDef="name">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header> User Name </th>
+                      <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+                    </ng-container>
+                    
+                    <ng-container matColumnDef="email">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header> Email Id</th>
+                      <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+                    </ng-container>
+                    <ng-container matColumnDef="number">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header> Contact Number</th>
+                      <td mat-cell *matCellDef="let element"> {{element.mobile_number}} </td>
+                    </ng-container>
+                    <ng-container matColumnDef="action">
+                      <th mat-header-cell *matHeaderCellDef class="wpx-165" mat-sort-header> Action </th>
+                      <td mat-cell *matCellDef = "let element"> 
+                        <ng-container >
+                          <button data-toggle="modal" (click)="viewUser(element,-1)" data-target="#view" class="btn btn-sm btn-primary"><i class="fa fa-eye fs-13"></i></button>
+                          <button *ngIf='!element?.is_blocked' data-toggle="modal" (click)="viewUser(element,1)" data-target="#block-modal" class="btn btn-sm btn-warning"><i class="fa fa-lock"></i></button>
+                          <button *ngIf='element?.is_blocked' data-toggle="modal" (click)="viewUser(element,0)" data-target="#unblock-modal" class="btn btn-sm btn-success"><i class="fa fa-unlock-alt"></i></button>
+                          <button data-toggle="modal" (click)="viewUser(element,-1)" data-target="#delete-modal" class="btn btn-sm btn-danger"><i class="fa fa-trash fs-13"></i></button>
+                        </ng-container>
+                      </td>
+                    </ng-container>
+                
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                  </table>
+                  
+                    
+                  </div>
+                  <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+              </div>
+            </div>
+          </div>
+        </div>   
+      </div> 
+    </div>
+    <app-footer></app-footer>
+  </div>
+</div>
+<!-- delete block -->
+<div id="approve" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>Are you sure want to approve this user?</h6>
+        <hr>
+        <button type="button" class="btn btn-sm btn-success mr-1" (click)="approveUser()" >Approve</button>
+        <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- delete block -->
+<div id="block-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-lock"></i>
+        <h6>Are you sure want to block this user?</h6>
+        <hr>
+        <button type="button" class="btn btn-sm btn-success mr-1" (click)='toggleBolcking()'>Block</button>
+        <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+      </div>
+    </div>    
+  </div>
+</div>
+<div id="unblock-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-unlock-alt"></i>
+        <h6>Are you sure want to unblock this user?</h6>
+        <hr>
+        <button type="button" class="btn btn-sm btn-success mr-1" (click)='toggleBolcking()' >Unblock</button>
+        <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+      </div>
+    </div>    
+  </div>
+</div>
+<div id="delete-modal" class="modal fade">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>Are you sure want to delete this user?</h6>
+        <hr>
+        <button type="button" class="btn btn-sm btn-success mr-1" (click)="deleteUser()" >Delete</button>
+        <button type="button" class="btn btn-sm btn-danger ml-1" data-dismiss="modal">Cancel</button>
+      </div>
+    </div>    
+  </div>
+</div>
+<!-- delete success block -->
+<div id="delete-sccess-modal" class="modal fade">
+  <div class="modal-dialog modal-sm" data-dismiss="modal">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <i class="text-danger fs-30 fa fa-trash mb-3"></i>
+        <h6>User "John deo" delete successfully.</h6>
+      </div>
+    </div>    
+  </div>
+</div>
+
+<!-- The Modal -->
+<div class="modal fade" id="view">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+    
+      <!-- Modal Header -->
+      <div class="modal-header bg-primary">
+        <h4 class="modal-title">User Management View</h4>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+      
+      <!-- Modal body -->
+      <div class="modal-body">
+       <div class="user-view-content">
+         <h5><strong>Payment Details</strong></h5>
+         <div class="view-innercontent mt-2">
+           <div class="row">
+             <div class="col-sm-6">
+              <label><strong>Amount</strong> : <span>Rs 34</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>Payment Number</strong> : <span>324</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>UIC</strong> : <span>1234</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>Item Purchased</strong> : <span>Hourly session(Life)</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>Total Purchased</strong> : <span>3</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>Payment Method</strong> : <span>Payment Buy</span></label>
+             </div>
+           </div>
+         </div>
+         <h5><strong>Person Details</strong></h5>
+         <div class="view-innercontent mt-2">
+           <div class="row">
+             <div class="col-sm-6">
+              <label><strong>Booked on</strong> : <span>12 Aug 2019</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>Type</strong> : <span>Hourly</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>Query Asked</strong> : <span>NIL</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>Requested Status</strong> : <span>Pending</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>Booking Status</strong> : <span>Pending</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>Mentor Name</strong> : <span>Mr. Charlie</span></label>
+             </div>
+             <div class="col-sm-6">
+              <label><strong>Mobile Number</strong> : <span>+9898767875</span></label>
+             </div>
+           </div>
+         </div>
+       </div>
+      </div>
+      
+    </div>
+  </div>
+</div>

@@ -1,0 +1,149 @@
+<div class="login-wrapper ">
+    <div class="bg-pic">
+        <img src="assets/img/login_images_2.png" class="lazy">
+    </div>
+    <div class="login-container bg-gray">
+        <form name="form" (ngSubmit)="f.form.valid && onSubmit()" #f="ngForm" [mustMatch]="['password', 'confirmPassword']" novalidate>
+        <div>
+            <div class="clearfix text-center login-logo">
+                <img src="assets/img/slide_logo.png" style="max-width: 180px; margin-bottom: 20px;" />
+                <p>Coach Registeration</p>
+            </div>
+            <div class="form-group">
+                <label>Enter Name</label>
+                <div class="controls">
+                    <input type="text" name="text" class="form-control" placeholder="Enter Name Here" [(ngModel)]="model.firstName" #firstName="ngModel" [ngClass]="{ 'is-invalid': f.submitted && firstName.invalid }" required>
+                    <div *ngIf="f.submitted && firstName.invalid" class="invalid-feedback">
+                        <div *ngIf="firstName.errors.required">First Name is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email ID</label>
+                <div class="controls">
+                    <input type="text" class="form-control" name="email" placeholder="Enter Email Here" [(ngModel)]="model.firstName" #firstName="ngModel" [ngClass]="{ 'is-invalid': f.submitted && firstName.invalid }" required>
+                    <div *ngIf="f.submitted && firstName.invalid" class="invalid-feedback">
+                        <div *ngIf="firstName.errors.required">First Name is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Add Course and Experience</label>
+                <select class="form-control">
+                    <option>1</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Change Currency</label>
+                <div class="">
+                    <label class="checkbox">
+                        <input type="radio" name="currency" value="1" [(ngModel)]="model.firstName" #firstName="ngModel" [ngClass]="{ 'is-invalid': f.submitted && firstName.invalid }" required />
+                        
+                        <span class="label-check"></span><span class="ml-2">A.E.D</span>
+                    </label>
+                    <label class="checkbox">
+                        <input type="radio" name="currency" checked="checked" value="1" [(ngModel)]="model.firstName" #firstName="ngModel" [ngClass]="{ 'is-invalid': f.submitted && firstName.invalid }" required/>
+                        <span class="label-check"></span><span class="ml-2">U.S.D</span>
+                    </label>
+                    <div *ngIf="f.submitted && firstName.invalid" class="invalid-feedback">
+                        <div *ngIf="firstName.errors.required">First Name is required</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group mb-0">
+                <h5 class="mb-2">Type of Charges</h5>
+            </div>
+            <div class="form-group">
+                <label>For Question($)</label>
+                <input type="text" name="firstName" class="form-control" [(ngModel)]="model.firstName" #firstName="ngModel" [ngClass]="{ 'is-invalid': f.submitted && firstName.invalid }" required>
+                <div *ngIf="f.submitted && firstName.invalid" class="invalid-feedback">
+                    <div *ngIf="firstName.errors.required">First Name is required</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>For Session($)</label>
+                <input type="text" name="firstName" class="form-control" [(ngModel)]="model.firstName" #firstName="ngModel" [ngClass]="{ 'is-invalid': f.submitted && firstName.invalid }" required>
+                <div *ngIf="f.submitted && firstName.invalid" class="invalid-feedback">
+                    <div *ngIf="firstName.errors.required">First Name is required</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Upload ID or Certification Proof</label>
+                <div class="mark-inv-img">
+                    <div class="add-here">
+                        <label for="multiImageSelet" class="w-100">
+                            <a class="add-more"><span><i class="fa fa-plus" aria-hidden="true"></i>
+                            </span> Add More</a>
+                        </label>
+                        <input type="file" name="pictures" (change)="multiFile($event)" id="multiImageSelet" multiple class="form-control d-none hide-me">
+                    </div>
+                    <ul class="pictures image margin-top-30">
+                    </ul>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Country</label>
+                <select class="form-control">
+                    <option>India</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Select Language</label>
+                <select class="form-control" name="firstName" [(ngModel)]="model.title" #title="ngModel" [ngClass]="{ 'is-invalid': f.submitted && title.invalid }" required>
+                    <option>English</option>
+                </select>
+                <div *ngIf="f.submitted && title.invalid" class="invalid-feedback">
+                    <div *ngIf="title.errors.required">Title is required</div>
+                </div>
+            </div>
+            <div class="form-group img-box course-singleimg sign-up-img">
+                <label>Upload the Profile Photo</label>
+                <div class="img-box">
+                    <div class="img">
+                        <img id="blah" src="assets/img/2x.jpg" class="imagefile" alt="your image" />
+                    </div>
+                    <label class="fileInput">
+                        <img src="assets/img/camera.png" alt="icon" />
+                      <input type="file" (change)="singleFiles($event)"/>
+                    </label>
+                </div>
+            </div>            
+            <div class="form-group">
+                <label>Password</label>
+                <div class="controls">
+                    <input type="password" class="form-control" name="password" placeholder="Enter Password"  [(ngModel)]="model.password" #password="ngModel" [ngClass]="{ 'is-invalid': f.submitted && password.invalid }" required minlength="6"/>
+                    <div *ngIf="f.submitted && password.invalid" class="invalid-feedback">
+                        <div *ngIf="password.errors.required">Password is required</div>
+                        <div *ngIf="password.errors.minlength">Password must be at least 6 characters</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <div class="controls">
+                    <input type="password" class="form-control" name="confirmPassword" placeholder="Enter Confirm Password" [(ngModel)]="model.confirmPassword" #confirmPassword="ngModel" [ngClass]="{ 'is-invalid': f.submitted && confirmPassword.invalid }" required>
+                    <div *ngIf="f.submitted && confirmPassword.invalid" class="invalid-feedback">
+                        <div *ngIf="confirmPassword.errors.required">Confirm Password is required</div>
+                        <div *ngIf="confirmPassword.errors.mustMatch">Passwords must match</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group sm-p-l-10">
+                <div class="checkbox pull-left">
+                    <input type="checkbox" id="checkbox1" name="acceptTerms" [(ngModel)]="model.acceptTerms" #acceptTerms="ngModel" [ngClass]="{ 'is-invalid': f.submitted && acceptTerms.invalid }" required>
+                    <label for="checkbox1">By clicking on it I'm agree to the NOUGA app <a href="javascript:void(0)">"Terms and Condition</a></label>
+                    <div *ngIf="f.submitted && acceptTerms.invalid" class="invalid-feedback">Accept Ts & Cs is required</div>
+                
+                </div>
+            </div>
+            <!-- <div class="form-group">
+                <a routerLink="/login" style="text-decoration: underline;color: #4389a0;font-weight: 700;font-size: 16px;">Login</a>
+            </div> -->
+            <div class="text-center">
+                <button class="btn btn-block btn-primary btn-cons m-t-10" type="submit">Register</button>
+                <button class="btn btn-secondary" type="reset">Cancel</button>
+            </div>
+        </div>
+        </form>
+    </div>
+</div>
